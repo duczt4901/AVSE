@@ -1,0 +1,666 @@
+@host = http://localhost:8080/staff
+@json = application/json
+
+# ================== Thứ tự tạo entity theo bản đồ quan hệ ==================
+#1 -> [activity] Chức năng
+#2     -> [role] Chức vụ
+#3         -> [roleActivity] Quyền hạn
+#4             -> [resourceType] Loại trách nhiệm
+#5                 -> [staffProfile] Thông tin nhân sự
+#6                     -> [staffStatus] Trạng thái nhân viên
+#7                         -> [Staff] Nhân viên
+#8                             -> [staffPermissionGlobal] Vai trò
+#9                                 -> [staffPermissionBinding] Phân quyền trách nhiệm
+
+
+
+# ================== ACTIVITY ==================
+
+### Tạo acitvity stu_profile_mgmt
+POST {{host}}/activity
+Content-Type: {{json}}
+
+{
+  "id": "stu_profile_mgmt",
+  "displayName": "Quản lý thông tin học viên"
+}
+
+### Tạo acitvity stu_enroll_mgmt
+POST {{host}}/activity
+Content-Type: {{json}}
+
+{
+  "id": "stu_enroll_mgmt",
+  "displayName": "Quản lý hồ sơ học viên"
+}
+
+### Tạo acitvity stu_ticket_mgmt
+POST {{host}}/activity
+Content-Type: {{json}}
+
+{
+  "id": "stu_ticket_mgmt",
+  "displayName": "Quản lý đơn của học viên"
+}
+
+### Tạo acitvity fcl_room_mgmt
+POST {{host}}/activity
+Content-Type: {{json}}
+
+{
+  "id": "fcl_room_mgmt",
+  "displayName": "Quản lý phòng học"
+}
+
+### Tạo acitvity sls_stu_mgmt
+POST {{host}}/activity
+Content-Type: {{json}}
+
+{
+  "id": "sls_stu_mgmt",
+  "displayName": "Quản lý nhập học"
+}
+
+### Tạo acitvity tch_mgmt
+POST {{host}}/activity
+Content-Type: {{json}}
+
+{
+  "id": "tch_mgmt",
+  "displayName": "Quản lý giáo viên"
+}
+
+### Tạo acitvity stf_mgmt
+POST {{host}}/activity
+Content-Type: {{json}}
+
+{
+  "id": "stf_mgmt",
+  "displayName": "Quản lý nhân viên"
+}
+
+### Cập nhật acitvity fcl_room_mgmt
+PUT {{host}}/activity/stu_profile_mgmt
+Content-Type: {{json}}
+
+{
+  "displayName": "Quản lý thông tin học viên (updated)"
+}
+
+### Đọc acitvity
+GET {{host}}/activity
+Accept: application/json
+
+### Đọc acitvity stu_profile_mgmt
+GET {{host}}/activity/stu_profile_mgmt
+Accept: application/json
+
+
+
+
+# ================== Role ==================
+
+### Tạo role admin
+POST {{host}}/role
+Content-Type: {{json}}
+
+{
+  "id": "admin",
+  "displayName": "Quản trị hệ thống"
+}
+
+### Tạo role teacher
+POST {{host}}/role
+Content-Type: {{json}}
+
+{
+  "id": "teacher",
+  "displayName": "Giáo viên"
+}
+
+### Tạo role facilities
+POST {{host}}/role
+Content-Type: {{json}}
+
+{
+  "id": "facilities",
+  "displayName": "Quản lý cơ sở vật chất"
+}
+
+### Tạo role academic_manager
+POST {{host}}/role
+Content-Type: {{json}}
+
+{
+  "id": "academic_manager",
+  "displayName": "Quản trị đào tạo"
+}
+
+### Cập nhật role admin
+PUT {{host}}/role/admin
+Content-Type: {{json}}
+
+{
+  "displayName": "Quản trị hệ thống (updated)"
+}
+
+### Đọc role
+GET {{host}}/role
+Accept: application/json
+
+### Đọc role admin
+GET {{host}}/role/admin
+Accept: application/json
+
+
+
+# ================== Role Activity ==================
+
+### Tạo Role Activity admin - stu_profile_mgmt
+POST {{host}}/role-activity
+Content-Type: {{json}}
+
+{
+  "roleId": "admin",
+  "activityId": "stu_profile_mgmt"
+}
+
+### Tạo Role Activity admin - stu_enroll_mgmt
+POST {{host}}/role-activity
+Content-Type: {{json}}
+
+{
+  "roleId": "admin",
+  "activityId": "stu_enroll_mgmt"
+}
+
+### Tạo Role Activity admin - stu_ticket_mgmt
+POST {{host}}/role-activity
+Content-Type: {{json}}
+
+{
+  "roleId": "admin",
+  "activityId": "stu_ticket_mgmt"
+}
+
+### Tạo Role Activity admin - tch_mgmt
+POST {{host}}/role-activity
+Content-Type: {{json}}
+
+{
+  "roleId": "admin",
+  "activityId": "tch_mgmt"
+}
+
+### Tạo Role Activity admin - stf_mgmt
+POST {{host}}/role-activity
+Content-Type: {{json}}
+
+{
+  "roleId": "admin",
+  "activityId": "stf_mgmt"
+}
+
+### Tạo Role Activity facilities - fcl_room_mgmt
+POST {{host}}/role-activity
+Content-Type: {{json}}
+
+{
+  "roleId": "facilities",
+  "activityId": "fcl_room_mgmt"
+}
+
+### Tạo Role Activity teacher - stu_ticket_mgmt
+POST {{host}}/role-activity
+Content-Type: {{json}}
+
+{
+  "roleId": "teacher",
+  "activityId": "stu_ticket_mgmt"
+}
+
+### Tạo Role Activity academic_manager - stf_mgmt
+POST {{host}}/role-activity
+Content-Type: {{json}}
+
+{
+  "roleId": "academic_manager",
+  "activityId": "stf_mgmt"
+}
+
+### Tạo Role Activity academic_manager - sls_stu_mgmt
+POST {{host}}/role-activity
+Content-Type: {{json}}
+
+{
+  "roleId": "academic_manager",
+  "activityId": "sls_stu_mgmt"
+}
+
+### Tạo Role Activity academic_manager - stu_ticket_mgmt
+POST {{host}}/role-activity
+Content-Type: {{json}}
+
+{
+  "roleId": "academic_manager",
+  "activityId": "stu_ticket_mgmt"
+}
+
+### Tạo Role Activity academic_manager - stu_enroll_mgmt
+POST {{host}}/role-activity
+Content-Type: {{json}}
+
+{
+  "roleId": "academic_manager",
+  "activityId": "stu_enroll_mgmt"
+}
+
+### Đọc Role Activity
+GET {{host}}/role-activity
+Accept: application/json
+
+### Đọc Role Activity admin - stu_profile_mgmt
+GET {{host}}/role-activity/admin/stu_profile_mgmt
+Accept: application/json
+
+
+
+# ================== Resource Type ==================
+
+### Tạo Resource Type role
+POST {{host}}/resource-type
+Content-Type: {{json}}
+
+{
+  "id": "role",
+  "displayName": "Trưởng ban"
+}
+
+### Tạo Resource Type class
+POST {{host}}/resource-type
+Content-Type: {{json}}
+
+{
+  "id": "class",
+  "displayName": "Giáo viên chủ nhiệm"
+}
+
+### Tạo Resource Type deferTicket
+POST {{host}}/resource-type
+Content-Type: {{json}}
+
+{
+  "id": "deferTicket",
+  "displayName": "Người xử lý đơn"
+}
+
+### Cập nhật Resource Type role
+PUT {{host}}/resource-type/role
+Content-Type: {{json}}
+
+{
+  "displayName": "Trưởng ban (updated)"
+}
+
+### Đọc Resource Type
+PUT {{host}}/resource-type
+Accept: application/json
+
+### Đọc Resource Type Role
+PUT {{host}}/resource-type/detail/role
+Accept: application/json
+
+
+
+### Tạo Staff Duc
+POST {{host}}/staff
+Content-Type: {{json}}
+
+{
+  "fullName": "Nguyễn Viết Đức",
+  "englishName": "Jonny Wick",
+  "birthday": "2001-09-04",
+  "gender": true,
+  "email": "DucsMaial@example.com",
+  "phone": "0901224567",
+  "address": "123, đường ABC, quận 456, Thành phố XYZ",
+  "status": "active",
+  "note": "Lorem Ipsum is simply dummy text of the printing and typesetting industry. Lorem Ipsum has been the industry's standard dummy text ever since the 1500s."
+}
+> {%
+    const id = response.body.data.id;
+    client.global.set("ducStaffId", id);
+    console.log("Saved ducStaffId =", id);
+%}
+
+### Tạo Staff Phat
+POST {{host}}/staff
+Content-Type: {{json}}
+
+{
+  "fullName": "Võ Thành Phát",
+  "englishName": "Eve macarro",
+  "birthday": "2003-05-27",
+  "gender": true,
+  "email": "PhatsMail@example.com",
+  "phone": "0801234567",
+  "address": "456, đường DEF, quận 789, Thành phố UVW",
+  "status": "active",
+  "note": "Lorem Ipsum is simply dummy text of the printing and typesetting industry. Lorem Ipsum has been the industry's standard dummy text ever since the 1500s."
+}
+> {%
+    const id = response.body.data.id;
+    client.global.set("phatStaffId", id);
+    console.log("Saved phatStaffId =", id);
+%}
+
+### Tạo Staff Trung
+POST {{host}}/staff
+Content-Type: {{json}}
+
+{
+  "fullName": "Vòng Trung",
+  "englishName": "Charon",
+  "birthday": "2002-05-05",
+  "gender": true,
+  "email": "TrungsMail@example.com",
+  "phone": "0701234567",
+  "address": "789, đường GHI, quận 123, Thành phố OPQ",
+  "status": "ACTIVE",
+  "note": "Lorem Ipsum is simply dummy text of the printing and typesetting industry. Lorem Ipsum has been the industry's standard dummy text ever since the 1500s."
+}
+> {%
+    const id = response.body.data.id;
+    client.global.set("trungStaffId", id);
+    console.log("Saved trungStaffId =", id);
+%}
+
+###
+# ================== Staff Permission Global ==================
+
+### Tạo Staff Permission Global Duc - Admin
+POST {{host}}/staff-permission-global
+Content-Type: {{json}}
+
+{
+  "roleId": "admin",
+  "staffId": "{{ducStaffId}}"
+}
+
+### Tạo Staff Permission Global Duc - Teacher
+POST {{host}}/staff-permission-global
+Content-Type: {{json}}
+
+{
+  "roleId": "teacher",
+  "staffId": "{{ducStaffId}}"
+}
+
+### Tạo Staff Permission Global Duc - Academic Manager
+POST {{host}}/staff-permission-global
+Content-Type: {{json}}
+
+{
+  "roleId": "academic_manager",
+  "staffId": "{{ducStaffId}}"
+}
+
+### Tạo Staff Permission Global Phat - Facilities
+POST {{host}}/staff-permission-global
+Content-Type: {{json}}
+
+{
+  "roleId": "facilities",
+  "staffId": "{{phatStaffId}}"
+}
+
+### Tạo Staff Permission Global Trung - Teacher
+POST {{host}}/staff-permission-global
+Content-Type: {{json}}
+
+{
+  "roleId": "teacher",
+  "staffId": "{{trungStaffId}}"
+}
+
+
+# ================== Staff Permission Binding ==================
+
+### Tạo Staff Permission Binding Duc-Teacher-Class-10
+POST {{host}}/staff-permission-binding
+Content-Type: {{json}}
+
+{
+  "staffId": "{{ducStaffId}}",
+  "roleId": "TEACHER",
+  "resourceTypeId": "CLASS",
+  "resourceIndexing": 10
+}
+> {%
+    const id = response.body.data.id;
+    client.global.set("ducSPBid", id);
+    console.log("Saved ducSPBid =", id);
+%}
+
+### Tạo Staff Permission Binding Phat-Teacher-Class-9
+POST {{host}}/staff-permission-binding
+Content-Type: {{json}}
+
+{
+  "staffId": "{{phatStaffId}}",
+  "roleId": "TEACHER",
+  "resourceTypeId": "CLASS",
+  "resourceIndexing": 9
+}
+> {%
+    const id = response.body.data.id;
+    client.global.set("phatSPBid", id);
+    console.log("Saved phatSPBid =", id);
+%}
+
+### Tạo Staff Permission Binding Trung-Teacher-Class-8
+POST {{host}}/staff-permission-binding
+Content-Type: {{json}}
+
+{
+  "staffId": "{{trungStaffId}}",
+  "roleId": "TEACHER",
+  "resourceTypeId": "CLASS",
+  "resourceIndexing": 8
+}
+> {%
+    const id = response.body.data.id;
+    client.global.set("trungSPBid", id);
+    console.log("Saved trungSPBid =", id);
+%}
+
+
+### Tạo Staff Permission Binding Duc-admin-role-1
+POST {{host}}/staff-permission-binding
+Content-Type: {{json}}
+
+{
+  "staffId": "{{ducStaffId}}",
+  "roleId": "ADMIN",
+  "resourceTypeId": "Role",
+  "resourceIndexing": 1
+}
+> {%
+    const id = response.body.data.id;
+    client.global.set("ducSPBid2", id);
+    console.log("Saved ducSPBid2 =", id);
+%}
+
+
+
+
+
+
+
+
+
+
+### DELETE Staff Permission Binding
+DELETE {{host}}/staff-permission-binding/{{ducSPBid}}
+Accept: application/json
+###
+DELETE {{host}}/staff-permission-binding/{{phatSPBid}}
+Accept: application/json
+###
+DELETE {{host}}/staff-permission-binding/{{trungSPBid}}
+Accept: application/json
+###
+DELETE {{host}}/staff-permission-binding/{{ducSPBid2}}
+Accept: application/json
+
+
+
+### DELETE Staff Permission Global
+DELETE {{host}}/staff-permission-global/admin/{{ducStaffId}}
+Accept: application/json
+
+###
+DELETE {{host}}/staff-permission-global/TEACHER/{{ducStaffId}}
+Accept: application/json
+
+###
+DELETE {{host}}/staff-permission-global/academic_manager/{{ducStaffId}}
+Accept: application/json
+
+###
+DELETE {{host}}/staff-permission-global/facilities/{{phatStaffId}}
+Accept: application/json
+
+###
+DELETE {{host}}/staff-permission-global/teacher/{{trungStaffId}}
+Accept: application/json
+
+
+
+### DELETE Staff
+DELETE {{host}}/staff/{{ducStaffId}}
+Accept: application/json
+
+###
+DELETE {{host}}/staff/{{phatStaffId}}
+Accept: application/json
+
+###
+DELETE {{host}}/staff/{{trungStaffId}}
+Accept: application/json
+
+
+
+### DELETE Resource Type
+DELETE {{host}}/resource-type/role
+Accept: application/json
+
+###
+DELETE {{host}}/resource-type/class
+Accept: application/json
+
+###
+DELETE {{host}}/resource-type/deferTicket
+Accept: application/json
+
+
+
+### DELETE Role - Activity
+DELETE {{host}}/role-activity/admin/stu_profile_mgmt
+Accept: application/json
+
+###
+DELETE {{host}}/role-activity/admin/stu_enroll_mgmt
+Accept: application/json
+
+###
+DELETE {{host}}/role-activity/admin/stu_ticket_mgmt
+Accept: application/json
+
+###
+DELETE {{host}}/role-activity/admin/tch_mgmt
+Accept: application/json
+
+###
+DELETE {{host}}/role-activity/admin/stf_mgmt
+Accept: application/json
+
+###
+DELETE {{host}}/role-activity/facilities/fcl_room_mgmt
+Accept: application/json
+
+###
+DELETE {{host}}/role-activity/teacher/stu_ticket_mgmt
+Accept: application/json
+
+###
+DELETE {{host}}/role-activity/academic_manager/stf_mgmt
+Accept: application/json
+
+###
+DELETE {{host}}/role-activity/academic_manager/sls_stu_mgmt
+Accept: application/json
+
+###
+DELETE {{host}}/role-activity/academic_manager/stu_ticket_mgmt
+Accept: application/json
+
+###
+DELETE {{host}}/role-activity/academic_manager/stu_enroll_mgmt
+Accept: application/json
+
+
+
+### DELETE Role
+DELETE {{host}}/role/admin
+Accept: application/json
+
+###
+DELETE {{host}}/role/teacher
+Accept: application/json
+
+###
+DELETE {{host}}/role/facilities
+Accept: application/json
+
+###
+DELETE {{host}}/role/academic_manager
+Accept: application/json
+
+### DELETE activity
+DELETE {{host}}/activity/stu_profile_mgmt
+Accept: application/json
+
+###
+DELETE {{host}}/activity/stu_enroll_mgmt
+Accept: application/json
+
+###
+DELETE {{host}}/activity/stu_ticket_mgmt
+Accept: application/json
+
+###
+DELETE {{host}}/activity/fcl_room_mgmt
+Accept: application/json
+
+###
+DELETE {{host}}/activity/sls_stu_mgmt
+Accept: application/json
+
+###
+DELETE {{host}}/activity/tch_mgmt
+Accept: application/json
+
+###
+DELETE {{host}}/activity/stf_mgmt
+Accept: application/json
+
+
+> {%
+    client.global.clear();
+    console.log("All global variables cleared.");
+%}
+
+
+
+

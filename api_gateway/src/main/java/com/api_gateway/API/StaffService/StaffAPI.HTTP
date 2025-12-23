@@ -1,0 +1,81 @@
+### Get all staff
+GET http://localhost:8080/staff/staff
+Accept: application/json
+
+### Get staff detail
+GET http://localhost:8080/staff/staff/detail/7bec3b4b-5002-46e7-b548-bc29a9c681dd
+Accept: application/json
+
+### Get all staff
+GET http://localhost:8080/staff/staff?roleId=admin
+Accept: application/json
+
+### Get all staff
+GET http://localhost:8080/staff/staff?statusId=active
+Accept: application/json
+
+### Get staff – sort theo fullName tăng dần
+GET http://localhost:8080/staff?sortBy=fullName&sortDir=ASC&page=0&size=20
+Accept: application/json
+
+### Get staff – trạng thái ACTIVE
+GET http://localhost:8080/staff?statusId=ACTIVE
+Accept: application/json
+
+### Create staff
+POST http://localhost:8080/staff/staff
+Content-Type: application/json
+
+{
+
+  "fullName": "Nguyễn Viết Đức",
+  "englishName": "Jonny Wick",
+  "gender": true,
+  "email": "nguyenvana@example.com",
+  "phone": "0901234567",
+  "status": "ACTIVE",
+  "note": "Lorem Ipsum"
+}
+
+### Create staff
+POST http://localhost:8080/staff/staff
+Content-Type: application/json
+
+{
+  "staffProfileId": "ca405c19-df6f-49dd-9b07-8954633b1075",
+  "staffStatusId": "ACTIVE",
+  "note": "Lorem Ipsum"
+}
+
+### Create staff
+POST http://localhost:8080/staff/staff
+Content-Type: application/json
+
+{
+  "staffProfileId": "2169d060-fc82-41eb-96ab-3c7a474aa8ca",
+  "staffStatusId": "ACTIVE",
+  "note": "Lorem Ipsum"
+}
+
+### Create staff
+POST http://localhost:8080/staff/staff
+Content-Type: application/json
+
+{
+  "staffProfileId": "fd317e9c-8e8f-4247-bd1b-ee08af063fc9",
+  "staffStatusId": "ACTIVE",
+  "note": "Lorem Ipsum"
+}
+
+### Update staff
+PUT http://localhost:8080/staff/staff/16ffa570-6356-4bb6-a30c-de2ad8ecd2d4
+Content-Type: application/json
+
+{
+  "staffStatusId": "INACTIVE"
+}
+
+### Delete staff
+DELETE http://localhost:8080/staff/staff/23a38cce-dde9-41e4-84e9-0d09470b97f0
+Accept: application/json
+

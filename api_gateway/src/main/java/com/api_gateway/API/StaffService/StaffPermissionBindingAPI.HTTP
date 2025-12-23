@@ -1,0 +1,29 @@
+### Get all
+GET http://localhost:8080/staff/staff-permission-binding
+Content-Type: application/json
+
+### Get detail
+GET http://localhost:8080/staff/staff-permission-binding/detail/8bd7b8fd-488b-4af8-8c3e-b5077e772fda
+Content-Type: application/json
+
+### Create
+POST http://localhost:8080/staff/staff-permission-binding
+Content-Type: application/json
+
+{
+  "staffId": "8261f380-8c41-4382-89f0-8363430699d9",
+  "roleId": "ADMIN",
+  "resourceTypeId": "CLASS",
+  "resourceIndexing": 1
+}
+> {%
+    const id = response.body.data.id;
+    client.global.set("staff-permission-binding-id", id);
+%}
+
+### Delete
+DELETE http://localhost:8080/staff/staff-permission-binding/{{staff-permission-binding-id}}
+Content-Type: application/json
+
+
+

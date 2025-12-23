@@ -1,0 +1,51 @@
+### Get all staff-permission bindings
+GET http://localhost:8080/staff/staff-permission-global
+Accept: application/json
+
+
+### Get all staff-permission bindings
+GET http://localhost:8080/staff/staff-permission-global/by-role
+Accept: application/json
+
+### Get all staff-permission bindings
+GET http://localhost:8080/staff/staff-permission-global/by-staff
+Accept: application/json
+
+### Create staff-permission bindings
+POST http://localhost:8080/staff/staff-permission-global
+Content-Type: application/json
+
+{
+  "roleId": "ADMIN",
+  "staffId": "7bec3b4b-5002-46e7-b548-bc29a9c681dd"
+}
+
+
+### Create staff-permission bindings
+POST http://localhost:8080/staff/staff-permission-global
+Content-Type: application/json
+
+{
+  "roleId": "teacher",
+  "staffId": "7bec3b4b-5002-46e7-b548-bc29a9c681dd"
+}
+
+
+
+### Create staff-permission bindings
+POST http://localhost:8080/staff/staff-permission-global
+Content-Type: application/json
+
+{
+  "roleId": "FACILITIES_MANAGEMENT",
+  "staffId": "2a559150-8fa3-445c-bdf1-a3de8c09b2e1"
+}
+
+### Get all staff-permission bindings
+GET http://localhost:8080/staff/staff-permission-global/detail/ADMIN/7bec3b4b-5002-46e7-b548-bc29a9c681dd
+Accept: application/json
+
+
+### Delete staff-permission bindings
+DELETE http://localhost:8080/staff/staff-permission-global/ACADEMIC_MANAGER/f4cfec5c-cc00-499d-8fe5-b5afe35c917f
+Content-Type: application/json

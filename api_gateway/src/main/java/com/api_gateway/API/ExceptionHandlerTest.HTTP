@@ -1,0 +1,249 @@
+### ================== COMMON VARIABLES ==================
+ @host = http://localhost:8080/staff
+ @json = application/json
+
+
+##########################################################
+### 1. CASE OK – Tạo staff hợp lệ (để có sẵn 1 record)
+##########################################################
+### Expect: 201, success=true
+
+POST {{host}}/staff
+Content-Type: {{json}}
+
+{
+  "fullName": "Test OK",
+  "englishName": "Test Ok",
+  "birthday": "2000-01-01",
+  "gender": true,
+  "email": "test_ok@example.com",
+  "phone": "0700000001",
+  "address": "Somewhere",
+  "status": "ACTIVE",
+  "note": "Seed for error test"
+}
+
+> {%
+    const id = response.body.data.id;
+    client.global.set("okStaffId", id);
+    console.log("Seed staff id =", id);
+%}
+
+
+##########################################################
+### 2. @Valid BODY – THIẾU FIELD BẮT BUỘC
+### -> MethodArgumentNotValidException
+##########################################################
+### Expect: 400, code=VALIDATION_FAILED,
+### meta.fieldErrors chứa lỗi fullName, email, englishName, birthday, phone
+
+POST {{host}}/staff
+Content-Type: {{json}}
+
+{
+  "fullName": "",
+  "englishName": "TooLongName_Over_32_Characters_XXXXXXXXXXXXXXXX",
+  "birthday": "2027-01-01",
+  "gender": true,
+  "email": "not-an-email",
+  "phone": "123",
+  "address": "",
+  "status": "active",
+  "note": ""
+}
+
+
+##########################################################
+### 3. @Pattern / @Size – STATUS SAI ĐỊNH DẠNG
+### -> MethodArgumentNotValidException (VALIDATION_FAILED)
+##########################################################
+### Expect: 400, code=VALIDATION_FAILED,
+### fieldErrors[?].field = "status"
+
+POST {{host}}/staff
+Content-Type: {{json}}
+
+{
+  "fullName": "Invalid Status",
+  "englishName": "Invalid Status",
+  "birthday": "2000-01-01",
+  "gender": true,
+  "email": "invalid_status@example.com",
+  "phone": "0700000002",
+  "address": "Somewhere",
+  "status": "UNKNOWN_STATUS",
+  "note": ""
+}
+
+
+##########################################################
+### 4. JSON SAI CÚ PHÁP
+### -> HttpMessageNotReadableException (JSON parse error)
+##########################################################
+### Expect: 400, code=BAD_REQUEST
+
+POST {{host}}/staff
+Content-Type: {{json}}
+
+{
+  "fullName": "Json Broken",
+  "englishName": "JsonBroken",
+  "birthday": "2000-01-01",
+  "gender": true,
+  "email": "json_broken@example.com",
+  "phone": "0700000003" something unexpected happent here and it'll call out the "s"
+  "address": "Missing comma before this line",
+  "status": "ACTIVE",
+  "note": ""
+}
+
+
+##########################################################
+### 5. FIELD ĐÚNG KEY, SAI KIỂU – birthday không phải date
+### -> HttpMessageNotReadableException + InvalidFormatException
+##########################################################
+### Expect: 400, code=BAD_REQUEST, meta.typeErrors có field=birthday
+
+POST {{host}}/staff
+Content-Type: {{json}}
+
+{
+  "fullName": "Invalid Date",
+  "englishName": "InvalidDate",
+  "birthday": "not-a-date",
+  "gender": true,
+  "email": "invalid_date@example.com",
+  "phone": "0700000004",
+  "address": "Somewhere",
+  "status": "ACTIVE",
+  "note": ""
+}
+
+
+##########################################################
+### 6. DUPLICATE EMAIL – VI PHẠM UNIQUE CONSTRAINT
+### -> DataIntegrityViolationException
+##########################################################
+### Expect: 409 hoặc 400 tùy bạn map,
+### code=DUPLICATE_KEY hoặc DATA_INTEGRITY, meta có violated value (nếu bạn parse)
+
+POST {{host}}/staff
+Content-Type: {{json}}
+
+{
+  "fullName": "Duplicate Email",
+  "englishName": "DupEmail",
+  "birthday": "2000-01-01",
+  "gender": true,
+  "email": "test_ok@example.com",
+  "phone": "0700000005",
+  "address": "Somewhere",
+  "status": "ACTIVE",
+  "note": ""
+}
+
+
+##########################################################
+### 7. PATH VARIABLE SAI KIỂU – id không phải UUID
+### -> MethodArgumentTypeMismatchException
+##########################################################
+### Expect: 400, code=BAD_REQUEST, message kiểu:
+### "Tham số 'id' có giá trị 'abc' không đúng kiểu..."
+
+GET {{host}}/staff/abc
+Accept: application/json
+
+
+##########################################################
+### 8. DOMAIN NOT FOUND – UUID đúng nhưng không có record
+### -> DomainException (NotFoundException)
+##########################################################
+### Expect: 404, code=NOT_FOUND (hoặc StaffNotFound...), message thân thiện
+
+GET {{host}}/staff/00000000-0000-0000-0000-000000000000
+Accept: application/json
+
+
+##########################################################
+### 9. DÙNG SAI HTTP METHOD
+### -> HttpRequestMethodNotSupportedException (405)
+##########################################################
+### Giả sử /staff/staff chỉ hỗ trợ GET/POST, ta gọi DELETE
+
+DELETE {{host}}/staff/detail/00000000-0000-0000-0000-000000000000
+Accept: application/json
+
+
+##########################################################
+### 10. CONTENT-TYPE KHÔNG HỖ TRỢ
+### -> HttpMediaTypeNotSupportedException (415)
+##########################################################
+### Gửi data JSON nhưng Content-Type= text/plain
+
+POST {{host}}/staff
+Content-Type: text/plain
+
+{
+  "fullName": "Wrong Content Type",
+  "englishName": "WrongContentType",
+  "birthday": "2000-01-01",
+  "gender": true,
+  "email": "wrong_ct@example.com",
+  "phone": "0700000006",
+  "address": "Somewhere",
+  "status": "ACTIVE",
+  "note": ""
+}
+
+
+##########################################################
+### 11. THIẾU QUERY PARAM (MissingServletRequestParameter)
+### (CẦN ÁP DỤNG VÀO 1 ENDPOINT THỰC TẾ CỦA BẠN)
+##########################################################
+### Ví dụ: nếu bạn có endpoint GET /staff/staff/search?page=&size=
+### mà đánh dấu @RequestParam(required = true),
+### hãy sửa URL bên dưới cho đúng với controller của bạn.
+### Ở đây mình viết demo: thiếu param 'page'
+
+GET {{host}}/staff/staff/search?size=10
+Accept: application/json
+
+
+##########################################################
+### 12. VALIDATION TRÊN PARAM – @Validated + @Min/@Max
+### (CŨNG CẦN SỬA PATH THEO CONTROLLER THỰC)
+##########################################################
+### Ví dụ bạn có:
+### @GetMapping("/staff")
+### public Page<StaffRes> getAll(@RequestParam @Min(0) int page,
+###                              @RequestParam @Min(1) @Max(50) int size)
+### Thì request sau sẽ vi phạm @Min/@Max
+
+GET {{host}}/staff/staff?page=-1&size=100
+Accept: application/json
+
+
+##########################################################
+### 13. NO HANDLER FOUND – GỌI ĐƯỜNG DẪN KHÔNG TỒN TẠI
+### -> NoHandlerFoundException (404)
+### (Cần bật throw-exception-if-no-handler-found=true)
+##########################################################
+
+GET {{host}}/this-path-does-not-exist
+Accept: application/json
+
+
+##########################################################
+### 14. LỖI 500 BẤT NGỜ – TEST FALLBACK Exception
+### (CẦN MỘT ENDPOINT CỐ TÌNH NÉM RuntimeException)
+##########################################################
+### Gợi ý: tạo tạm 1 endpoint dev-only:
+###
+### @GetMapping("/dev/boom")
+### public void boom() { throw new RuntimeException("Boom!"); }
+###
+### Rồi dùng request sau để test:
+
+GET {{host}}/dev/boom
+Accept: application/json
+

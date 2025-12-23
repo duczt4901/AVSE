@@ -1,0 +1,96 @@
+### Get all role-activity bindings
+GET http://localhost:8080/staff/role-activity
+Accept: application/json
+
+
+
+
+### Get role-activity by composite id
+GET http://localhost:8080/staff/role-activity/ADMIN/stu_mgmt
+Accept: application/json
+
+
+
+
+### Create role-activity binding
+POST http://localhost:8080/staff/role-activity
+Content-Type: application/json
+
+{
+  "roleId": "ADMIN",
+  "activityId": "stu_mgmt"
+}
+
+### Create role-activity binding || id = lowercase || displaynName = white spaces
+POST http://localhost:8080/staff/role-activity
+Content-Type: application/json
+
+{
+  "roleId": "teacher",
+  "activityId": "       stu_mgmt        "
+}
+
+
+### Update role-activity binding
+PUT http://localhost:8080/staff/role-activity
+Content-Type: application/json
+
+{
+  "roleId": "ADMIN",
+  "activityId": "stu_mgmt"
+}
+
+
+
+
+### Delete role-activity binding
+DELETE http://localhost:8080/staff/role-activity/ADMIN/stu_mgmt
+Accept: application/json
+
+
+
+
+### Domain straight call
+POST http://localhost:8081/role-activity
+Content-Type: application/json
+
+{
+  "roleId": "ADMIN",
+  "activityId": "stu_mgmt"
+}
+
+
+
+
+### BAD_REQUEST - Blank
+POST http://localhost:8080/staff/role-activity
+Content-Type: application/json
+
+{
+  "roleId": "",
+  "activityId": ""
+}
+
+
+
+
+### BAD_REQUEST - Length violation [roleId]
+POST http://localhost:8080/staff/role-activity
+Content-Type: application/json
+
+{
+  "roleId": "This word is contains more than how much this field allows which is 32",
+  "activityId": "stu_mgmt"
+}
+
+
+
+
+### BAD_REQUEST - Length violation [roleId]&[activityId]
+POST http://localhost:8080/staff/role-activity
+Content-Type: application/json
+
+{
+  "roleId": "This word is contains more letters than how much this field allows which is 32",
+  "activityId": "This word is also contains more letters than how much this field allows which is 32"
+}

@@ -1,0 +1,19 @@
+package com.common.api.enums;
+
+public enum ApiResCode {
+    OK,
+    CREATED,
+    UPDATED,
+    DELETED,
+    BAD_REQUEST,
+    UNAUTHORIZED,
+    FORBIDDEN,
+    NOT_FOUND,
+    INTERNAL_SERVER_ERROR,
+    ALREADY_EXISTS,
+    ALREADY_LOGGED_IN,
+    CONFLICT,
+    VALIDATION_ERROR,
+    METHOD_NOT_ALLOWED,
+    INVALID_JSON
+}

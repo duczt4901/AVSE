@@ -1,0 +1,88 @@
+### Get all staff statuses
+GET http://localhost:8080/staff/staff-status
+Accept: application/json
+
+
+
+
+### Get staff status by id
+GET http://localhost:8080/staff/staff-status/detail/ACTIVE
+Accept: application/json
+
+
+
+
+### Create staff status
+POST http://localhost:8080/staff/staff-status
+Content-Type: application/json
+
+{
+  "id": "ACTIVE",
+  "displayName": "Đang hoạt động"
+}
+
+
+
+
+### Update staff status
+PUT http://localhost:8080/staff/staff-status/ACTIVE
+Content-Type: application/json
+
+{
+  "displayName": "Đang hoạt động - updated"
+}
+
+
+
+
+### Delete staff status
+DELETE http://localhost:8080/staff/staff-status/ACTIVE
+Accept: application/json
+
+
+
+
+### Domain straight call
+POST http://localhost:8081/staff-status
+Content-Type: application/json
+
+{
+  "id": "ACTIVE",
+  "displayName": "Đang hoạt động"
+}
+
+
+
+
+### BAD_REQUEST - Blank
+POST http://localhost:8080/staff/staff-status
+Content-Type: application/json
+
+{
+  "id": "",
+  "displayName": ""
+}
+
+
+
+
+### BAD_REQUEST - Length violation [id]
+POST http://localhost:8080/staff/staff-status
+Content-Type: application/json
+
+{
+  "id": "This word is contains more than how much this field allows which is 32",
+  "displayName": "Some valid name"
+}
+
+
+
+
+### BAD_REQUEST - Length violation [id]&[displayName]
+POST http://localhost:8080/staff/staff-status
+Content-Type: application/json
+
+{
+  "id": "This word is contains more letters than how much this field allows which is 32",
+  "displayName": "You should not expect this field to be in database because this word is contains more letters than how much this field allows which is 64"
+}

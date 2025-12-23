@@ -1,0 +1,104 @@
+### Tất cả Activity
+GET http://localhost:8080/staff/activity
+Accept: application/json
+
+
+
+
+### Tìm theo ID
+GET http://localhost:8080/staff/activity/stf_mgmt
+Accept: application/json
+
+
+
+
+### Tạo
+POST http://localhost:8080/staff/activity
+Content-Type: application/json
+
+{
+  "id": "stu_mgmt",
+  "displayName": "Quản lý học viên",
+  "active": true
+}
+
+
+
+
+### Tạo, active = null
+POST http://localhost:8080/staff/activity
+Content-Type: application/json
+
+{
+  "id": "stu_mgmt",
+  "displayName": "Quản lý học viên"
+}
+
+
+
+
+### Cập nhật
+PUT http://localhost:8080/staff/activity
+Content-Type: application/json
+
+{
+  "id": "stu_mgmt",
+  "displayName": "Quản lý học viên - updated",
+  "active": true
+}
+
+
+
+
+### Xóa
+DELETE http://localhost:8080/staff/activity/stu_mgmt
+Accept: application/json
+
+
+
+
+### Gọi thẳng 8081, không qua API Gateway 8080
+POST http://localhost:8081/activity
+Content-Type: application/json
+
+{
+  "id": "stu_mgmt",
+  "displayName": "Quản lý học viên",
+  "active": true
+}
+
+
+
+
+### Lỗi - BAD_REQUEST - Trống input
+POST http://localhost:8080/staff/activity
+Content-Type: application/json
+
+{
+  "id": "",
+  "displayName": ""
+}
+
+
+
+
+### Lỗi - BAD_REQUEST - Vi phạm độ dài [id]
+POST http://localhost:8080/staff/activity
+Content-Type: application/json
+
+{
+  "id": "This word is contains more than how much this field allows which is 32",
+  "displayName": "You should not expect this field to be in database"
+}
+
+
+
+
+### Lỗi - BAD_REQUEST - Vi phạm độ dài [id] và [displayName]
+POST http://localhost:8080/staff/activity
+Content-Type: application/json
+
+{
+  "id": "This word is contains more letters than how much this field allows which is 32",
+  "displayName": "You should not expect this field to be in database because this word is contains more letters than how much this field allows which is 64"
+}

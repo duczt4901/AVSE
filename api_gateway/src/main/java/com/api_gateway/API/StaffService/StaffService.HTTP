@@ -1,0 +1,611 @@
+@host = http://localhost:8080/staff
+@json = application/json
+
+#################################################################
+# STAFF STATUS
+#################################################################
+
+### [StaffStatus] Get all (simple list, không filter)
+GET {{host}}/staff-status
+Accept: {{json}}
+
+### [StaffStatus] Get by id
+GET {{host}}/staff-status/detail/ACTIVE
+Accept: {{json}}
+
+### [StaffStatus] Create NEW status
+# Validation gợi ý:
+# - id: required, không rỗng, viết HOA, không khoảng trắng
+# - displayName: required, 1–100 ký tự
+POST {{host}}/staff-status
+Content-Type: {{json}}
+Accept: {{json}}
+
+{
+  "id": "PROBATION",
+  "displayName": "Thử việc"
+}
+
+### [StaffStatus] Create – invalid (thiếu id) -> 400 VALIDATION_FAILED
+POST {{host}}/staff-status
+Content-Type: {{json}}
+Accept: {{json}}
+
+{
+  "id": "",
+  "displayName": ""
+}
+
+### [StaffStatus] Update status (đổi tên hiển thị)
+# Thường dùng PUT /staff-status/{id} hoặc PATCH, tuỳ bạn đang code
+PUT {{host}}/staff-status/PROBATION
+Content-Type: {{json}}
+Accept: {{json}}
+
+{
+  "displayName": "Thử việc (cập nhật)"
+}
+
+### [StaffStatus] Delete – nếu đang được Staff dùng sẽ trả lỗi RELATION_IN_USE
+DELETE {{host}}/staff-status/ACTIVE
+Accept: {{json}}
+
+
+
+#################################################################
+# ACTIVITY
+#################################################################
+
+### [Activity] Get all
+GET {{host}}/activity
+Accept: {{json}}
+
+### [Activity] Get by id
+GET {{host}}/activity/stu_mgmt
+Accept: {{json}}
+
+### [Activity] Get by id detailed
+GET {{host}}/activity/detail/stu_mgmt
+Accept: {{json}}
+
+### [Activity] Create
+POST {{host}}/activity
+Content-Type: {{json}}
+Accept: {{json}}
+
+{
+  "id": "stu_mgmt",
+  "displayName": "Quản lý học viên",
+  "active": true
+}
+
+### [Activity] Update
+PUT {{host}}/activity/stu_mgmt
+Content-Type: {{json}}
+Accept: {{json}}
+
+{
+  "displayName": "Quản lý học viên (cập nhật)",
+  "active": true
+}
+
+### [Activity] Delete
+DELETE {{host}}/activity/stu_mgmt
+Accept: {{json}}
+
+
+
+#################################################################
+# ROLE
+#################################################################
+
+### [Role] Get all
+GET {{host}}/role
+Accept: {{json}}
+
+### [Role] Get by id
+GET {{host}}/role/ADMIN
+Accept: {{json}}
+
+### [Role] Get by id
+GET {{host}}/role/detail/ADMIN
+Accept: {{json}}
+
+### [Role] Create
+POST {{host}}/role
+Content-Type: {{json}}
+Accept: {{json}}
+
+{
+  "id": "ADMIN",
+  "displayName": "Quản trị hệ thống",
+  "active": true
+}
+
+### [Role] Update
+PUT {{host}}/role/ADMIN
+Content-Type: {{json}}
+Accept: {{json}}
+
+{
+  "displayName": "Quản trị hệ thống (cập nhật)",
+  "active": true
+}
+
+### [Role] Delete
+DELETE {{host}}/role/ADMIN
+Accept: {{json}}
+
+
+
+#################################################################
+# ROLE - ACTIVITY (role_activities)
+#################################################################
+
+### [RoleActivity] Get all bindings của 1 role
+GET {{host}}/role-activity?roleId=ADMIN
+Accept: {{json}}
+
+### [RoleActivity] Create binding role - activity
+POST {{host}}/role-activity
+Content-Type: {{json}}
+Accept: {{json}}
+
+{
+  "roleId": "ADMIN",
+  "activityId": "stu_mgmt"
+}
+
+### [RoleActivity] Delete binding
+DELETE {{host}}/role-activity/ADMIN/stu_mgmt
+Content-Type: {{json}}
+Accept: {{json}}
+
+{
+  "roleId": "ADMIN",
+  "activityId": "stu_mgmt"
+}
+
+
+
+#################################################################
+# STAFF PROFILE
+#################################################################
+
+### [StaffProfile] Get all
+GET {{host}}/staff-profile
+Accept: {{json}}
+
+### [StaffProfile] Get by id (UUID)
+GET {{host}}/staff-profile/16ffa570-6356-4bb6-a30c-de2ad8ecd2d4
+Accept: {{json}}
+
+### [StaffProfile] Create
+POST {{host}}/staff-profile
+Content-Type: {{json}}
+Accept: {{json}}
+
+{
+  "fullName": "Trần Điền Minh",
+  "englishName": "Minh Tran",
+  "email": "minh@example.com",
+  "phone": "0900000000",
+  "birthday": "2000-01-01",
+  "gender": "MALE",
+  "address": "TP. Hồ Chí Minh"
+}
+
+### [StaffProfile] Create – invalid email -> 400 VALIDATION_FAILED
+POST {{host}}/staff-profile
+Content-Type: {{json}}
+Accept: {{json}}
+
+{
+  "fullName": "Sai Email",
+  "englishName": "Wrong",
+  "email": "khong_phai_email",
+  "phone": "abc",
+  "birthday": "2000-01-01",
+  "gender": "MALE",
+  "address": "Somewhere"
+}
+
+### [StaffProfile] Update
+PUT {{host}}/staff-profile/16ffa570-6356-4bb6-a30c-de2ad8ecd2d4
+Content-Type: {{json}}
+Accept: {{json}}
+
+{
+  "fullName": "Trần Điền Minh (update)",
+  "englishName": "Minh Tran",
+  "email": "minh.updated@example.com",
+  "phone": "0911111111",
+  "birthday": "2000-01-01",
+  "gender": "MALE",
+  "address": "HCM City"
+}
+
+
+
+#################################################################
+# STAFF
+#################################################################
+
+### [Staff] Filter + paging
+# Query param (tuỳ bạn đã code):
+# - statusId: String
+# - roleId: String
+# - keyword: String (tìm theo tên, email, phone)
+# - joinedFrom, joinedTo: yyyy-MM-dd
+# - active: boolean
+# - page, size, sortBy, sortDir
+GET {{host}}/staff?statusId=ACTIVE&keyword=minh&joinedFrom=2024-01-01&joinedTo=2024-12-31&active=true&page=0&size=20&sortBy=fullName&sortDir=ASC
+Accept: {{json}}
+
+### [Staff] Get by id
+GET {{host}}/staff/16ffa570-6356-4bb6-a30c-de2ad8ecd2d4
+Accept: {{json}}
+
+### [Staff] Create
+POST {{host}}/staff
+Content-Type: {{json}}
+Accept: {{json}}
+
+{
+  "profileId": "16ffa570-6356-4bb6-a30c-de2ad8ecd2d4",
+  "statusId": "ACTIVE",
+  "note": "Nhân sự chính thức"
+}
+
+### [Staff] Update (chuyển trạng thái, đổi note)
+PUT {{host}}/staff/16ffa570-6356-4bb6-a30c-de2ad8ecd2d4
+Content-Type: {{json}}
+Accept: {{json}}
+
+{
+  "statusId": "PROBATION",
+  "note": "Chuyển về thử việc"
+}
+
+### [Staff] Delete
+DELETE {{host}}/staff/16ffa570-6356-4bb6-a30c-de2ad8ecd2d4
+Accept: {{json}}
+
+### [Staff] Get staff có status = ACTIVE (controller tiện ích)
+GET {{host}}/staff/by-status/ACTIVE
+Accept: {{json}}
+
+
+
+#################################################################
+# STAFF PERMISSION GLOBAL (quyền theo Role-Staff)
+#################################################################
+
+### [StaffPermissionGlobal] Filter + paging
+# Body filter: identity (id / fullName), roleId, page/size/sortBy/sortDir
+POST {{host}}/staff-permission-global
+Content-Type: {{json}}
+Accept: {{json}}
+
+{
+  "identity": {
+    "id": "16ffa570-6356-4bb6-a30c-de2ad8ecd2d4",
+    "fullName": "Trần Điền Minh",
+    "englishName": "Minh Tran"
+  },
+  "roleId": "ADMIN",
+  "page": 0,
+  "size": 20,
+  "sortBy": "roleId",
+  "sortDir": "DESC"
+}
+
+### [StaffPermissionGlobal] Get all (nếu bạn vẫn giữ API này, path tuỳ code)
+GET {{host}}/staff-permission-global/all
+Accept: {{json}}
+
+### [StaffPermissionGlobal] Create binding Staff – Role
+POST {{host}}/staff-permission-global
+Content-Type: {{json}}
+Accept: {{json}}
+
+{
+  "staffId": "16ffa570-6356-4bb6-a30c-de2ad8ecd2d4",
+  "roleId": "ADMIN"
+}
+
+### [StaffPermissionGlobal] Delete binding Staff – Role
+DELETE {{host}}/staff-permission-global
+Content-Type: {{json}}
+Accept: {{json}}
+
+{
+  "staffId": "16ffa570-6356-4bb6-a30c-de2ad8ecd2d4",
+  "roleId": "ADMIN"
+}
+
+
+
+#################################################################
+# STAFF PERMISSION BINDING (quyền chi tiết theo Activity cho Staff)
+#################################################################
+
+### [StaffPermissionBinding] Get all permissions của 1 staff
+GET {{host}}/staff-permission-binding?staffId=16ffa570-6356-4bb6-a30c-de2ad8ecd2d4
+Accept: {{json}}
+
+### [StaffPermissionBinding] Create / update quyền
+# Tuỳ bạn đang design CRUD / view / edit... ở DTO thế nào
+POST {{host}}/staff-permission-binding
+Content-Type: {{json}}
+Accept: {{json}}
+
+{
+  "staffId": "16ffa570-6356-4bb6-a30c-de2ad8ecd2d4",
+  "activityId": "stu_mgmt",
+  "canView": true,
+  "canCreate": true,
+  "canUpdate": false,
+  "canDelete": false
+}
+
+### [StaffPermissionBinding] Delete 1 binding
+DELETE {{host}}/staff-permission-binding
+Content-Type: {{json}}
+Accept: {{json}}
+
+{
+  "staffId": "16ffa570-6356-4bb6-a30c-de2ad8ecd2d4",
+  "activityId": "stu_mgmt"
+}
+
+
+
+#################################################################
+# HEALTHCHECK
+#################################################################
+
+### [Health] Actuator health
+GET {{host}}/actuator/health
+Accept: {{json}}
+
+
+
+### =========================
+### CẤU HÌNH CHUNG
+### =========================
+@baseUrl = http://localhost:8080/staff
+# Nếu gọi thẳng staff_service, đổi thành:
+# @baseUrl = http://localhost:8081
+
+### =========================
+### 0. GENERIC HTTP / JSON ERRORS
+### =========================
+
+### 0.1. Không gửi Content-Type (POST JSON) -> 415 / 400
+POST {{baseUrl}}/staff-status
+
+{
+  "id": "STATUS_NO_CONTENT_TYPE",
+  "displayName": "Thiếu Content-Type",
+  "active": true
+}
+
+### 0.2. Gửi Content-Type sai -> 415
+POST {{baseUrl}}/staff-status
+Content-Type: text/plain
+
+{id: "STATUS_TEXT_PLAIN"}
+
+### 0.3. JSON bị lỗi cú pháp -> HttpMessageNotReadableException (400)
+POST {{baseUrl}}/staff-status
+Content-Type: application/json
+
+{
+  "id": "STATUS_BAD_JSON",
+  "displayName": "JSON lỗi",   // <-- dấu phẩy cuối cùng + comment gây lỗi
+}
+
+### 0.4. Gọi GET với body (ít meaningful nhưng để xem server xử lý)
+GET {{baseUrl}}/staff-status
+Content-Type: application/json
+
+{
+  "random": "data"
+}
+
+### 0.5. Gọi endpoint không tồn tại -> 404 (Servlet)
+GET {{baseUrl}}/this-path-does-not-exist
+
+### 0.6. Gọi method không được phép (405) – nếu controller không hỗ trợ PATCH
+PATCH {{baseUrl}}/staff-status/STATUS_X
+Content-Type: application/json
+
+{
+  "displayName": "Patch thử"
+}
+
+### =========================
+### 1. STAFF-STATUS (/staff-status)
+### DTO: StaffStatusReq { id, displayName, active }
+### =========================
+
+### 1.1. Tạo mới – HAPPY PATH (để chuẩn bị data)
+POST {{baseUrl}}/staff-status
+Content-Type: application/json
+
+{
+  "id": "ACTIVE",
+  "displayName": "Đang làm việc",
+  "active": true
+}
+
+### 1.2. Tạo mới – THIẾU FIELD BẮT BUỘC -> @NotBlank
+POST {{baseUrl}}/staff-status
+Content-Type: application/json
+
+{
+  "id": "",
+  "displayName": "",
+  "active": true
+}
+
+### 1.3. Tạo mới – ID QUÁ DÀI ( > 32 ) -> @Size (validation)
+POST {{baseUrl}}/staff-status
+Content-Type: application/json
+
+{
+  "id": "STATUS_ID_QUA_DAI_1234567890_ABCDEFG",
+  "displayName": "Trạng thái id quá dài",
+  "active": true
+}
+
+### 1.4. Tạo mới – DUPLICATE ID -> UNIQUE / hopeThisIdDoesNotExists / Conflict
+# Chạy sau khi 1.1 đã tạo "ACTIVE"
+POST {{baseUrl}}/staff-status
+Content-Type: application/json
+
+{
+  "id": "ACTIVE",
+  "displayName": "Trùng id ACTIVE",
+  "active": true
+}
+
+### 1.5. Lấy chi tiết – HAPPY PATH
+GET {{baseUrl}}/staff-status/detail/ACTIVE
+
+### 1.6. Lấy chi tiết – KHÔNG TỒN TẠI -> NotFoundException / ErrorCode.NOT_FOUND
+GET {{baseUrl}}/staff-status/detail/THIS_STATUS_DOES_NOT_EXIST
+
+### 1.7. Update – HAPPY PATH
+PUT {{baseUrl}}/staff-status/active
+Content-Type: application/json
+
+{
+  "displayName": "Đang làm việc (updated)",
+  "active": true
+}
+
+### 1.8. Update – ID PATH TỒN TẠI NHƯNG BODY LỖI VALIDATION
+PUT {{baseUrl}}/staff-status/ACTIVE
+Content-Type: application/json
+
+{
+  "displayName": "",
+  "active": null
+}
+
+### 1.9. Update – ID PATH KHÔNG TỒN TẠI -> NotFound
+PUT {{baseUrl}}/staff-status/THIS_STATUS_DOES_NOT_EXIST
+Content-Type: application/json
+
+{
+  "displayName": "Status không tồn tại",
+  "active": true
+}
+
+### 1.10. Delete – HAPPY PATH (nếu không bị ràng buộc FK)
+DELETE {{baseUrl}}/staff-status/ACTIVE
+
+### 1.11. Delete – KHÔNG TỒN TẠI -> NotFound
+DELETE {{baseUrl}}/staff-status/THIS_STATUS_DOES_NOT_EXIST
+
+### 1.12. Delete – RELATION IN USE (nếu đang có Staff dùng status này)
+# Cần tạo Staff gắn staffStatus = 'IN_USE' trước, rồi xoá.
+# (Bước chuẩn bị Staff ở phần 3 bên dưới)
+DELETE {{baseUrl}}/staff-status/IN_USE
+
+### =========================
+### 2. STAFF-PROFILE (/staff-profile)
+### DTO: StaffProfileReq – có email, birthday, phone, gender, address, ...
+### =========================
+
+### 2.1. Tạo profile – HAPPY PATH
+POST {{baseUrl}}/staff-profile
+Content-Type: application/json
+
+{
+  "fullName": "Nguyen Van A",
+  "englishName": "John A",
+  "email": "john.a@example.com",
+  "birthday": "1995-01-15",
+  "phone": "0901234567",
+  "gender": true,
+  "address": "TP.HCM"
+}
+
+### 2.2. Tạo profile – EMAIL KHÔNG HỢP LỆ -> @Email
+POST {{baseUrl}}/staff-profile
+Content-Type: application/json
+
+{
+  "fullName": "Invalid Email",
+  "englishName": "Invalid",
+  "email": "khong-phai-email",
+  "birthday": "1995-01-15",
+  "phone": "0901234567",
+  "gender": true,
+  "address": "TP.HCM"
+}
+
+### 2.3. Tạo profile – PHONE QUÁ DÀI (>10) -> @Size
+POST {{baseUrl}}/staff-profile
+Content-Type: application/json
+
+{
+  "fullName": "Phone Too Long",
+  "englishName": "Phone Long",
+  "email": "phone.longexample.com",
+  "birthday": "2027-01-15",
+  "phone": "090123456789",
+  "gender": "MALE",
+  "address": "TP.HCM"
+}
+
+### 2.4. Tạo profile – BIRTHDAY TƯƠNG LAI -> @Past
+POST {{baseUrl}}/staff-profile
+Content-Type: application/json
+
+{
+  "fullName": "Future Birthday",
+  "englishName": "Future",
+  "email": "future@example.com",
+  "birthday": "2999-01-01",
+  "phone": "0901234567",
+  "gender": true,
+  "address": "TP.HCM"
+}
+
+### 2.5. Tạo profile – GENDER SAI KIỂU -> HttpMessageNotReadable (Boolean)
+POST {{baseUrl}}/staff-profile
+Content-Type: application/json
+
+{
+  "fullName": "Wrong Gender Type",
+  "englishName": "Wrong",
+  "email": "wrong.gender@example.com",
+  "birthday": "1995-01-15",
+  "phone": "0901234567",
+  "gender": "MALE",
+  "address": "TP.HCM"
+}
+
+### 2.6. Tạo profile – DUPLICATE EMAIL -> UNIQUE (DB / ConstraintFactory)
+# Chạy 2 lần với cùng email để xem conflict
+POST {{baseUrl}}/staff-profile
+Content-Type: application/json
+
+{
+  "fullName": "Email Duplicate",
+  "englishName": "EmailDup",
+  "email": "duplicate@example.com",
+  "birthday": "1995-01-15",
+  "phone": "0901234567",
+  "gender": true,
+  "address": "TP.HCM"
+}
+
+### 2.7. Get profile – ID KHÔNG TỒN TẠI
+GET {{baseUrl}}/staff-profile/00000000-0000-0000-0000-000000000000
+
+### 2.8. Get profile – ID KHÔNG PHẢI UUID -> lỗi convert path -> 4

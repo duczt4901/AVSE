@@ -1,0 +1,150 @@
+### Get all staff profiles
+GET http://localhost:8080/staff/staff-profile
+Accept: application/json
+
+### Get staff – sort theo fullName tăng dần
+GET http://localhost:8080/staff?sortBy=fullName&sortDir=ASC&page=0&size=20
+Accept: application/json
+
+
+
+### Create staff profile
+POST http://localhost:8080/staff/staff-profile
+Content-Type: application/json
+
+{
+  "fullName": "Nguyễn Viết Đức",
+  "englishName": "Jonny Wick",
+  "gender": true,
+  "email": "nguyenvana@example.com",
+  "phone": "0901234567",
+  "statusId": "ACTIVE"
+}
+
+
+### Create staff profile
+POST http://localhost:8080/staff/staff-profile
+Content-Type: application/json
+
+{
+  "fullName": "Phạm Văn BB",
+  "englishName": "Jonny Wong",
+  "gender": true,
+  "email": "nguyenvaanb@example.com",
+  "phone": "0901234567",
+  "statusId": "ACTIVE"
+}
+
+
+### Create staff profile
+POST http://localhost:8080/staff/staff-profile
+Content-Type: application/json
+
+{
+  "fullName": "Thành Phát",
+  "englishName": "Jonny Wang",
+  "gender": true,
+  "email": "phatVo@example.com",
+  "phone": "0901234567",
+  "statusId": "ACTIVE"
+}
+
+### Create staff profile - missing optional fields (ví dụ không gửi phone)
+POST http://localhost:8080/staff/staff-profile
+Content-Type: application/json
+
+{
+  "fullName": "Trần Thị B",
+  "email": "tranthib@example.com",
+  "statusId": "ACTIVE"
+}
+
+
+
+
+### Get staff profile by id
+GET http://localhost:8080/staff/staff-profile/9daa42cb-4b57-47a8-a85d-8ac3848d85b9
+Accept: application/json
+
+
+
+
+### Update staff profile
+PUT http://localhost:8080/staff/staff-profile/9daa42cb-4b57-47a8-a85d-8ac3848d85b9
+Content-Type: application/json
+
+{
+  "fullName": "Nguyễn Viết Đức (updated)",
+  "englishName": "Jonny Wick",
+  "gender": true,
+  "email": "Ngvd4901@example.com",
+  "phone": "0356597539",
+  "statusId": "ACTIVE"
+}
+
+
+
+
+### Delete staff profile
+DELETE http://localhost:8080/staff/staff-profile/9daa42cb-4b57-47a8-a85d-8ac3848d85b9
+Accept: application/json
+
+
+
+
+### Domain straight call
+POST http://localhost:8081/staff-profile
+Content-Type: application/json
+
+{
+  "id": "SP003",
+  "fullName": "Lê Văn C",
+  "email": "levanc@example.com",
+  "phone": "0987654321",
+  "statusId": "ACTIVE"
+}
+
+
+
+
+### BAD_REQUEST - Blank
+POST http://localhost:8080/staff/staff-profile
+Content-Type: application/json
+
+{
+  "id": "",
+  "fullName": "",
+  "email": "",
+  "phone": "",
+  "statusId": ""
+}
+
+
+
+
+### BAD_REQUEST - Length violation [id]
+POST http://localhost:8080/staff/staff-profile
+Content-Type: application/json
+
+{
+  "id": "THIS_STAFF_PROFILE_ID_IS_LONGER_THAN_32_CHARACTERS",
+  "fullName": "Nguyễn Văn D",
+  "email": "nguyenvand@example.com",
+  "phone": "0901111222",
+  "statusId": "ACTIVE"
+}
+
+
+
+
+### BAD_REQUEST - Length violation [id] & [fullName] & [email]
+POST http://localhost:8080/staff/staff-profile
+Content-Type: application/json
+
+{
+  "id": "THIS_STAFF_PROFILE_ID_IS_LONGER_THAN_32_CHARACTERS",
+  "fullName": "Tên nhân viên này cố tình được viết cực kỳ dài để vượt quá giới hạn 128 ký tự mà field fullName cho phép nhằm test validate của API",
+  "email": "this_email_address_is_also_way_too_long_for_what_the_field_is_supposed_to_allow_so_that_we_can_trigger_validation_error@example.com",
+  "phone": "0902222333",
+  "statusId": "ACTIVE"
+}

@@ -6,5 +6,8 @@ import com.common.jpa.NamedRepository;
 
 public interface SeasonRepo extends BaseRepository<Season, Integer>, NamedRepository {
     @Override
-    default String entityName(){return "Mùa học";}
+    default String name(){return "Mùa học";}
+
+    @Override
+    default String entity(){return "Season";}
 }

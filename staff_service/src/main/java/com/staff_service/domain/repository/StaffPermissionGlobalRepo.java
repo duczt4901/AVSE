@@ -15,9 +15,12 @@ public interface StaffPermissionGlobalRepo extends
         JpaSpecificationExecutor<StaffPermissionGlobal> {
 
     @Override
-    default String entityName() {
+    default String name() {
         return "Quyền truy cập";
     }
+
+    @Override
+    default String entity(){return "Staff Permission Global";}
 
     @Query("select spg from StaffPermissionGlobal spg join fetch spg.staff s join fetch spg.role r")
     List<StaffPermissionGlobal> findAllWithStaffAndRole();

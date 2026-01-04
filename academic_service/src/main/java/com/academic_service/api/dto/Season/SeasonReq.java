@@ -8,21 +8,20 @@ import lombok.Builder;
 import lombok.Getter;
 import lombok.NoArgsConstructor;
 
+import java.time.LocalDate;
+
 @Builder
 @Getter
 @NoArgsConstructor
 @AllArgsConstructor
 public class SeasonReq {
-    @NotNull(message = "{Season.id.notNull}")
-    private Integer id;
-
     @NotBlank(message = "{Season.displayName.notBlank}")
     @Size(max = 64, message = "{Season.displayName.size}")
     private String displayName;
 
     @NotNull(message = "{Season.startDate.notNull}")
-    private String startDate;
+    private LocalDate startDate;
 
     @NotNull(message = "{Season.endDate.notNull}")
-    private String endDate;
+    private LocalDate endDate;
 }

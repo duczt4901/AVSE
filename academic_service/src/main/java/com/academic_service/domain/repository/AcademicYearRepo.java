@@ -7,7 +7,10 @@ import com.common.jpa.NamedRepository;
 public interface AcademicYearRepo extends BaseRepository<AcademicYear, Integer>, NamedRepository {
 
     @Override
-    default String entityName() {
+    default String name() {
         return "Năm học";
     }
+
+    @Override
+    default String entity(){return "Academic Year";}
 }

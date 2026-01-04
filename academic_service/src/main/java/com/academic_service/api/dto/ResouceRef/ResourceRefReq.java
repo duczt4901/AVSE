@@ -14,9 +14,6 @@ import java.util.Map;
 @NoArgsConstructor
 @AllArgsConstructor
 public class ResourceRefReq {
-    @NotNull(message = "{ResourceRef.id.notBlank}")
-    private Integer id;
-
     @NotBlank(message = "{ResourceRef.displayName.notBlank}")
     private String displayName;
 

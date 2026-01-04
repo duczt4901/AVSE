@@ -69,6 +69,6 @@ public class ActivityService implements ActivityServiceInterface {
     public String delete(String id) {
         Activity activity = activityRepo.getThisEntityIfIdExist(id);
         activityRepo.delete(activity);
-        return "Đã xóa hoạt động ["+id+"]";
+        return "Đã xóa " + activityRepo.getRepo().name() + " [" + id + "]";
     }
 }

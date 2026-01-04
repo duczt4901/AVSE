@@ -74,6 +74,6 @@ public class RoleService implements RoleServiceInterface {
     public String delete(String id) {
         Role entity = roleRepo.getThisEntityIfIdExist(id);
         roleRepo.delete(entity);
-        return "Đã xóa vai trò ["+id+"]";
+        return "Đã xóa " + roleRepo.getRepo().name() + " [" + id + "]";
     }
 }

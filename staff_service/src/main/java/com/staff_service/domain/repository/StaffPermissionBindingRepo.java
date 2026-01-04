@@ -15,9 +15,12 @@ import java.util.UUID;
 public interface StaffPermissionBindingRepo extends BaseRepository<StaffPermissionBinding, UUID>, NamedRepository {
 
     @Override
-    default String entityName() {
+    default String name() {
         return "Phân quyền";
     }
+
+    @Override
+    default String entity(){return "Staff Permission Binding";}
 
     List<StaffPermissionBinding> findAllByStaffId(UUID staffId);
 

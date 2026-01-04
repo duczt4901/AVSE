@@ -6,5 +6,8 @@ import com.common.jpa.NamedRepository;
 
 public interface PeriodRepo extends BaseStringIdRepository<Period>, NamedRepository {
     @Override
-    default String entityName(){return "Ca học";}
+    default String name(){return "Ca học";}
+
+    @Override
+    default String entity(){return "Period";}
 }

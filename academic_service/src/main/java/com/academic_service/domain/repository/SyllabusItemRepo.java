@@ -8,5 +8,8 @@ import java.util.UUID;
 
 public interface SyllabusItemRepo extends BaseRepository<SyllabusItem, UUID>, NamedRepository {
     @Override
-    default String entityName(){return "Chương";}
+    default String name(){return "Chương";}
+
+    @Override
+    default String entity(){return "Syllabus Item";}
 }

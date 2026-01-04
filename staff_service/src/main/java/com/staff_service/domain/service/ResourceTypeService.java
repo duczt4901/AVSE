@@ -71,6 +71,6 @@ public class ResourceTypeService implements ResourceTypeServiceInterface {
     public String delete(String id) {
         ResourceType entity = resourceTypeRepo.getThisEntityIfIdExist(id);
         resourceTypeRepo.delete(entity);
-        return "Đã xóa loại bảng ["+id+"]";
+        return "Đã xóa " + resourceTypeRepo.getRepo().name() + " [" + id + "]";
     }
 }

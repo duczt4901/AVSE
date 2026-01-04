@@ -15,13 +15,13 @@ public interface BaseStringIdRepository<T> extends BaseRepository<T, String> {
     @Override
     default T getThisEntityIfIdExist(String id) {
         return findByIdIgnoreCase(id)
-                .orElseThrow(() -> new NotFoundException(getEntityName(), id));
+                .orElseThrow(() -> new NotFoundException(getRepo(), id));
     }
 
     @Override
     default void hopeThisIdDoesNotExists(String id) {
         if (existsByIdIgnoreCase(id)) {
-            throw new ConflictException(getEntityName(), id);
+            throw new ConflictException(getRepo(), id);
         }
     }
 }

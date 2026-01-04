@@ -1,10 +1,15 @@
 package com.academic_service.domain.repository;
 
 import com.academic_service.domain.entity.Course;
-import com.common.jpa.BaseStringIdRepository;
+import com.common.jpa.BaseRepository;
 import com.common.jpa.NamedRepository;
 
-public interface CourseRepo extends BaseStringIdRepository<Course>, NamedRepository {
+import java.util.UUID;
+
+public interface CourseRepo extends BaseRepository<Course, UUID>, NamedRepository {
     @Override
-    default String entityName(){return "Khóa học";}
+    default String name(){return "Khóa học";}
+
+    @Override
+    default String entity(){return "Course";}
 }

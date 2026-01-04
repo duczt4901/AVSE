@@ -25,10 +25,10 @@ public interface BaseEmbeddedIdRepository<T, ID extends Serializable>
 
     // Default
     default String buildExistsMessage(ID id) {
-        return "%s [%s] đã tồn tại".formatted(getEntityName(), id);
+        return "%s [%s] đã tồn tại".formatted(getRepo(), id);
     }
 
     default String buildNotFoundMessage(ID id) {
-        return "%s [%s] đã tồn tại".formatted(getEntityName(), id);
+        return "%s [%s] đã tồn tại".formatted(getRepo(), id);
     }
 }

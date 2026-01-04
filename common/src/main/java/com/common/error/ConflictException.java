@@ -1,14 +1,16 @@
 package com.common.error;
 
+import com.common.jpa.NamedRepository;
+
 import java.util.Map;
 
 public class ConflictException extends DomainException {
 
-    public ConflictException(String entity, Object id) {
+    public ConflictException(NamedRepository repo, Object id) {
         super(
                 ErrorCode.CONFLICT,
-                entity + " [" + id + "] đã tồn tại",
-                Map.of("entity", entity, "id", id)
+                repo.name() + " [" + id + "] đã tồn tại",
+                Map.of("name",repo.name(),"entity", repo.entity(), "id", id)
         );
     }
 

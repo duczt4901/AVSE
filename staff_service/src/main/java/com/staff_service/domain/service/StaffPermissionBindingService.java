@@ -2,7 +2,6 @@ package com.staff_service.domain.service;
 
 import com.staff_service.api.dto.Staff.IdentityRes;
 import com.staff_service.api.dto.StaffPermissionBinding.*;
-import com.staff_service.api.mapper.StaffMapper;
 import com.staff_service.api.mapper.StaffPermissionBindingMapper;
 import com.staff_service.domain.entity.ResourceType;
 import com.staff_service.domain.entity.Role;
@@ -100,7 +99,7 @@ public class StaffPermissionBindingService implements StaffPermissionBindingServ
         StaffPermissionBinding entity = spbRepo.getThisEntityIfIdExist(id);
         IdentityRes i = staffRepo.getThisStaffIdentity(entity.getStaff().getId());
         spbRepo.delete(entity);
-        return "Đã xóa phân quyền của "
+        return "Đã xóa " + spbRepo.getRepo().name() + " của "
                 + i.fullName()
                 + " # "
                 + i.englishName()

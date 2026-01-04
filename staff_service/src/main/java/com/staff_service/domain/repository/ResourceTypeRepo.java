@@ -7,8 +7,11 @@ import com.staff_service.domain.entity.ResourceType;
 public interface ResourceTypeRepo extends BaseStringIdRepository<ResourceType>, NamedRepository {
 
     @Override
-    default String entityName() {
+    default String name() {
         return "Loại bảng";
     }
+
+    @Override
+    default String entity(){return "Resource Type";}
 
 }

@@ -16,6 +16,9 @@ public class Room {
     @Column(name = "id", nullable = false, unique = true, length = 32)
     private String id;
 
+    @Column(name = "display_name", nullable = false, length = 64)
+    private String displayName;
+
     @Column(name = "description")
     private String description;
 

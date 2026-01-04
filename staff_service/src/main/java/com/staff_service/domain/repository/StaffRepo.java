@@ -11,9 +11,12 @@ import java.util.UUID;
 public interface StaffRepo extends BaseRepository<Staff, UUID>, NamedRepository, JpaSpecificationExecutor<Staff> {
 
     @Override
-    default String entityName() {
+    default String name() {
         return "Nhân sự";
     }
+
+    @Override
+    default String entity(){return "Staff";}
 
     default IdentityRes getThisStaffIdentity(UUID id) {
         Staff e = getThisEntityIfIdExist(id);

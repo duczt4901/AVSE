@@ -16,6 +16,7 @@ public interface SubLevelMapper extends BaseMapper {
     @Mapping(target = "level",          ignore = true)
     SubLevel toModel(SubLevelReq req);
 
+    @Mapping(target = "levelId",        source = "level.id")
     SubLevelRes toRes(SubLevel entity);
 
     @Mapping(target = "level", ignore = true)

@@ -1,0 +1,636 @@
+@host = http://localhost:8080/academic
+@json = application/json
+
+# ================== Thứ tự tạo entity theo bản đồ quan hệ ==================
+#1 -> [level] Trình độ
+#2     -> [sub-level] Cấp
+#3         -> [course] Khóa học
+#4             -> [syllabus] Giáo trình
+#5                 -> [syllabus-item] Chương
+#6 -> [academic-year] Năm học
+#7     -> [season] Mùa học
+#8         -> [term] Học kì
+#9 -> [period] Ca học
+#10 -> [room] Phòng học
+#11 -> [resource-ref] Tài liệu
+
+
+# ================== LEVEL ==================
+### Tạo level EC
+POST {{host}}/level
+Content-Type: {{json}}
+
+{
+  "id": "EC",
+  "displayName": "Làm quen với tiếng anh qua giao tiếp"
+}
+
+
+### Tạo level STARTER
+POST {{host}}/level
+Content-Type: {{json}}
+
+{
+  "id": "STARTERS",
+  "displayName": "Tiếng anh cho người mới bắt đầu"
+}
+
+
+### Đọc level
+GET {{host}}/level
+Accept: {{json}}
+
+### Đọc level EC
+GET {{host}}/level/EC
+Accept: {{json}}
+
+### Cập nhật level EC
+PUT {{host}}/level/EC
+Content-Type: {{json}}
+
+{
+  "displayName": "Làm quen với tiếng anh qua giao tiếp (updated)"
+}
+
+###
+# ================== SUB LEVEL ==================
+
+### Tạo sub level EC - 1
+POST {{host}}/sub-level
+Content-Type: {{json}}
+
+{
+  "id": "EC_1",
+  "displayName": "EC.1 - Amanda and friends 1.1",
+  "levelId": "EC"
+}
+
+
+### Tạo sub level EC - 2
+POST {{host}}/sub-level
+Content-Type: {{json}}
+
+{
+  "id": "EC_2",
+  "displayName": "EC.2 - Amanda and friends 1.2",
+  "levelId": "EC"
+}
+
+
+### Tạo sub level EC - 3
+POST {{host}}/sub-level
+Content-Type: {{json}}
+
+{
+  "id": "EC_3",
+  "displayName": "EC.3 - Amanda and friends 2.1",
+  "levelId": "EC"
+}
+
+
+### Tạo sub level STARTERS - 1
+POST {{host}}/sub-level
+Content-Type: {{json}}
+
+{
+  "id": "STARTERS_1",
+  "displayName": "STARTERS.1 - World and people 1.1",
+  "levelId": "STARTERS"
+}
+
+
+### Đọc sub level
+GET {{host}}/sub-level
+Accept: {{json}}
+
+### Đọc sub level EC - 3
+GET {{host}}/sub-level/EC_3
+Accept: {{json}}
+
+
+
+# ================== COURSE ==================
+### Tạo course EC1
+POST {{host}}/course
+Content-Type: {{json}}
+
+{
+  "displayName": "EC-1",
+  "price": 1200000,
+  "targetSessionCount": 24,
+  "learningType": "OFFLINE",
+  "subLevel": "EC_1"
+}
+> {%
+    const id = response.body.data.id;
+    client.global.set("courseId", id);
+    console.log("Saved courseId =", id);
+%}
+
+
+### Tạo course EC2
+POST {{host}}/course
+Content-Type: {{json}}
+
+{
+  "displayName": "EC-2",
+  "price": 1200000,
+  "targetSessionCount": 24,
+  "learningType": "OFFLINE",
+  "subLevel": "EC_2"
+}
+
+
+### Tạo course EC3
+POST {{host}}/course
+Content-Type: {{json}}
+
+{
+  "displayName": "EC-3",
+  "price": 1200000,
+  "targetSessionCount": 24,
+  "learningType": "OFFLINE",
+  "subLevel": "EC_3"
+}
+
+
+### Tạo course starters 1
+POST {{host}}/course
+Content-Type: {{json}}
+
+{
+  "displayName": "STARTERS-1",
+  "price": 1600000,
+  "targetSessionCount": 24,
+  "learningType": "OFFLINE",
+  "subLevel": "STARTERS_1"
+}
+
+
+### Đọc course
+GET {{host}}/course
+Accept: {{json}}
+
+
+# ================== ACADEMIC YEAR ==================
+### Tạo academic year
+POST {{host}}/academic-year
+Content-Type: {{json}}
+
+{
+  "id": 2024,
+  "startDate": "2024-02-19",
+  "endDate": "2025-01-25"
+}
+
+
+### Đọc academic year
+GET {{host}}/academic-year
+Accept: {{json}}
+
+
+
+# ================== SEASON ==================
+### Tạo season xuân - 2024
+POST {{host}}/season
+Content-Type: {{json}}
+
+{
+  "displayName": "Mùa xuân",
+  "startDate": "2024-02-19",
+  "endDate": "2024-05-12"
+}
+> {%
+    const id = response.body.data.id;
+    client.global.set("springId", id);
+    console.log("Saved springId =", id);
+%}
+
+
+### Tạo season hạ - 2024
+POST {{host}}/season
+Content-Type: {{json}}
+
+{
+  "displayName": "Mùa hạ",
+  "startDate": "2024-05-13",
+  "endDate": "2024-08-04"
+}
+> {%
+    const id = response.body.data.id;
+    client.global.set("summerId", id);
+    console.log("Saved summerId =", id);
+%}
+
+
+### Tạo season thu - 2024
+POST {{host}}/season
+Content-Type: {{json}}
+
+{
+  "displayName": "Mùa thu",
+  "startDate": "2024-08-05",
+  "endDate": "2024-10-27"
+}
+> {%
+    const id = response.body.data.id;
+    client.global.set("fallId", id);
+    console.log("Saved fallId =", id);
+%}
+
+
+### Tạo season đông - 2024
+POST {{host}}/season
+Content-Type: {{json}}
+
+{
+  "displayName": "Mùa đông",
+  "startDate": "2024-10-28",
+  "endDate": "2025-01-25"
+}
+> {%
+    const id = response.body.data.id;
+    client.global.set("winterId", id);
+    console.log("Saved winterId =", id);
+%}
+
+
+### Đọc season
+GET {{host}}/season
+Accept: {{json}}
+
+
+
+# ================== TERM ==================
+### Tạo term
+POST {{host}}/term
+Content-Type: {{json}}
+
+{
+  "displayName": "SPRING - 2024",
+  "expectedSessions": 24,
+  "seasonId": {{springId}},
+  "yearId": 2024
+}
+
+
+### Tạo term
+POST {{host}}/term
+Content-Type: {{json}}
+
+{
+  "displayName": "SUMMER - 2024",
+  "expectedSessions": 24,
+  "seasonId": {{summerId}},
+  "yearId": 2024
+}
+
+
+### Tạo term
+POST {{host}}/term
+Content-Type: {{json}}
+
+{
+  "displayName": "FALL - 2024",
+  "expectedSessions": 24,
+  "seasonId": {{fallId}},
+  "yearId": 2024
+}
+
+
+### Tạo term
+POST {{host}}/term
+Content-Type: {{json}}
+
+{
+  "displayName": "WINTER - 2024",
+  "expectedSessions": 24,
+  "seasonId": {{winterId}},
+  "yearId": 2024
+}
+
+
+### Đọc term
+GET {{host}}/term
+Accept: {{json}}
+
+
+# ================== PERIOD ==================
+### Tạo period 1
+POST {{host}}/period
+Content-Type: {{json}}
+
+{
+  "id": "PRD1",
+  "displayName": "Ca 1",
+  "startTime": "07:15",
+  "endTime": "08:45"
+}
+
+
+### Tạo period 2
+POST {{host}}/period
+Content-Type: {{json}}
+
+{
+  "id": "PRD2",
+  "displayName": "Ca 2",
+  "startTime": "09:15",
+  "endTime": "10:45"
+}
+
+
+### Tạo period 3
+POST {{host}}/period
+Content-Type: {{json}}
+
+{
+  "id": "PRD3",
+  "displayName": "Ca 3",
+  "startTime": "13:15",
+  "endTime": "14:45"
+}
+
+
+### Tạo period 4
+POST {{host}}/period
+Content-Type: {{json}}
+
+{
+  "id": "PRD4",
+  "displayName": "Ca 4",
+  "startTime": "15:15",
+  "endTime": "16:45"
+}
+
+
+### Đọc period
+GET {{host}}/period
+Accept: {{json}}
+
+
+
+# ================== ROOM ==================
+### Tạo room 1
+POST {{host}}/room
+Content-Type: {{json}}
+
+{
+  "id": "R101",
+  "displayName": "Sydney",
+  "description": "Phòng học Sydney",
+  "capacity": 30,
+  "status": "AVAILABLE",
+  "location": "Tầng 1"
+}
+
+
+### Tạo room 2
+POST {{host}}/room
+Content-Type: {{json}}
+
+{
+  "id": "GM01",
+  "displayName": "John Doe's EC11 Google Meet URL",
+  "description": "John doe's google meet",
+  "capacity": null,
+  "status": "AVAILABLE",
+  "location": "meet.google.com/JohnDoesOnlineClassURI"
+}
+
+
+### Đọc room
+GET {{host}}/room
+Accept: {{json}}
+
+
+
+# ================== RESOURCE REF ==================
+### Tạo resource ref 1
+POST {{host}}/resource-ref
+Content-Type: {{json}}
+
+{
+  "displayName": "Amanda And friends 1 - pages 1-10",
+  "url": "https://example.com/ec11session1.pdf",
+  "metadata": {
+    "version": "1.0"
+  },
+  "resourceType": "DOCUMENT"
+}
+> {%
+    const id = response.body.data.id;
+    client.global.set("resource1Id", id);
+    console.log("Saved resource1Id =", id);
+%}
+
+
+
+### Tạo resource ref 2
+POST {{host}}/resource-ref
+Content-Type: {{json}}
+
+{
+  "displayName": "Amanda And friends 1 - pages 11-20",
+  "url": "https://example.com/ec11session2.pdf",
+  "metadata": {
+    "version": "1.0"
+  },
+  "resourceType": "DOCUMENT"
+}
+> {%
+    const id = response.body.data.id;
+    client.global.set("resource2Id", id);
+    console.log("Saved resource2Id =", id);
+%}
+
+
+### Tạo resource ref 3
+POST {{host}}/resource-ref
+Content-Type: {{json}}
+
+{
+  "displayName": "Amanda And friends 1 - pages 21-30",
+  "url": "https://example.com/ec11session3.pdf",
+  "metadata": {
+    "version": "1.0"
+  },
+  "resourceType": "DOCUMENT"
+}
+> {%
+    const id = response.body.data.id;
+    client.global.set("resource3Id", id);
+    console.log("Saved resource3Id =", id);
+%}
+
+
+### Tạo resource ref 4
+POST {{host}}/resource-ref
+Content-Type: {{json}}
+
+{
+  "displayName": "Amanda And friends 1 - pages 31-40",
+  "url": "https://example.com/ec11session4.pdf",
+  "metadata": {
+    "version": "1.0"
+  },
+  "resourceType": "DOCUMENT"
+}
+> {%
+    const id = response.body.data.id;
+    client.global.set("resource4Id", id);
+    console.log("Saved resource4Id =", id);
+%}
+
+
+
+### Tạo resource ref 5
+POST {{host}}/resource-ref
+Content-Type: {{json}}
+
+{
+  "displayName": "Amanda And friends 1 - pages 41-50",
+  "url": "https://example.com/ec11session5.pdf",
+  "metadata": {
+    "version": "1.0"
+  },
+  "resourceType": "DOCUMENT"
+}
+> {%
+    const id = response.body.data.id;
+    client.global.set("resource5Id", id);
+    console.log("Saved resource5Id =", id);
+%}
+
+
+### Tạo resource ref 6
+POST {{host}}/resource-ref
+Content-Type: {{json}}
+
+{
+  "displayName": "Amanda And friends 1 - pages 51-60",
+  "url": "https://example.com/ec11session6.pdf",
+  "metadata": {
+    "version": "1.0"
+  },
+  "resourceType": "DOCUMENT"
+}
+> {%
+    const id = response.body.data.id;
+    client.global.set("resource6Id", id);
+    console.log("Saved resource6Id =", id);
+%}
+
+
+### Đọc resource ref
+GET {{host}}/resource-ref
+Accept: {{json}}
+
+
+# ================== SYLLABUS ==================
+### Tạo syllabus 1
+POST {{host}}/syllabus
+Content-Type: {{json}}
+
+{
+  "courseId": "{{courseId}}",
+  "title": "Giáo trình cho EC - 1",
+  "status": "DRAFT",
+  "description": "Lorem Ipsum is simply dummy text of the printing and typesetting industry."
+}
+
+
+### Đọc syllabus
+GET {{host}}/syllabus
+Accept: {{json}}
+
+
+
+# ================== SYLLABUS ITEM ==================
+### Tạo syllabus 1 item 1
+POST {{host}}/syllabus-item
+Content-Type: {{json}}
+
+{
+  "displayName": "Session 1",
+  "ordinal": 1,
+  "objectives": "Mục tiêu chương 1",
+  "description": "Mô tả chương 1",
+  "syllabusId": "{{courseId}}",
+  "resourceRefId": 1
+}
+
+
+### Tạo syllabus 1 item 2
+POST {{host}}/syllabus-item
+Content-Type: {{json}}
+
+{
+  "displayName": "Session 2",
+  "ordinal": 2,
+  "objectives": "Mục tiêu chương 2",
+  "description": "Mô tả chương 2",
+  "syllabusId": "{{courseId}}",
+  "resourceRefId": 2
+}
+
+
+### Tạo syllabus 1 item 3
+POST {{host}}/syllabus-item
+Content-Type: {{json}}
+
+{
+  "displayName": "Session 3",
+  "ordinal": 3,
+  "objectives": "Mục tiêu chương 3",
+  "description": "Mô tả chương 3",
+  "syllabusId": "{{courseId}}",
+  "resourceRefId": 3
+}
+
+
+### Tạo syllabus 1 item 4
+POST {{host}}/syllabus-item
+Content-Type: {{json}}
+
+{
+  "displayName": "Session 4",
+  "ordinal": 4,
+  "objectives": "Mục tiêu chương 4",
+  "description": "Mô tả chương 4",
+  "syllabusId": "{{courseId}}",
+  "resourceRefId": 4
+}
+
+
+### Tạo syllabus 1 item 5
+POST {{host}}/syllabus-item
+Content-Type: {{json}}
+
+{
+  "displayName": "Session 5",
+  "ordinal": 5,
+  "objectives": "Mục tiêu chương 5",
+  "description": "Mô tả chương 5",
+  "syllabusId": "{{courseId}}",
+  "resourceRefId": 5
+}
+
+
+### Tạo syllabus 1 item 6
+POST {{host}}/syllabus-item
+Content-Type: {{json}}
+
+{
+  "displayName": "Session 6",
+  "ordinal": 6,
+  "objectives": "Mục tiêu chương 6",
+  "description": "Mô tả chương 6",
+  "syllabusId": "{{courseId}}",
+  "resourceRefId": 6
+}
+
+
+### Đọc syllabus item
+GET {{host}}/syllabus-item
+Accept: {{json}}

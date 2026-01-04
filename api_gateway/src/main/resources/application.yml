@@ -20,7 +20,12 @@ spring:
                 - Path=/staff/**
               filters:
                 - RewritePath=/staff/(?<segment>.*), /${segment}
-                # /staff/** -> route tới staff_service, bỏ tiền tố /staff
+            - id: academic-service
+              uri: lb://academic-service
+              predicates:
+                - Path=/academic/**
+              filters:
+                - RewritePath=/academic/(?<segment>.*), /${segment}
 logging:
   level:
     org.springframework.cloud.gateway: DEBUG

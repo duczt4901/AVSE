@@ -139,8 +139,7 @@ public class StaffPermissionGlobalService implements StaffPermissionGlobalServic
     public StaffPermissionGlobalDetailedRes create(StaffPermissionGlobalReq req) {
         StaffPermissionGlobalEmbeddedId id = staffPermissionGlobalMapper.toId(req.getRoleId(), req.getStaffId());
         staffPermissionGlobalRepo.hopeThisIdDoesNotExists(id);
-        StaffPermissionGlobal entity = StaffPermissionGlobal
-                .builder()
+        StaffPermissionGlobal entity = StaffPermissionGlobal.builder()
                 .id(id)
                 .role(roleRepo.getThisEntityIfIdExist(id.getRoleId()))
                 .staff(staffRepo.getThisEntityIfIdExist(id.getStaffId()))

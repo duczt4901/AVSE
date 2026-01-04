@@ -6,5 +6,8 @@ import com.common.jpa.NamedRepository;
 
 public interface RoomRepo extends BaseStringIdRepository<Room>, NamedRepository {
     @Override
-    default String entityName(){return "Phòng học";}
+    default String name(){return "Phòng học";}
+
+    @Override
+    default String entity(){return "Room";}
 }

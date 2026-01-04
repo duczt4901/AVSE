@@ -69,6 +69,6 @@ public class StaffService implements StaffServiceInterface {
         Staff entity = staffRepo.getThisEntityIfIdExist(id);
         IdentityRes i = staffMapper.toIdentityRes(entity);
         staffRepo.delete(entity);
-        return "Đã xóa nhân viên [ %s # %s ]".formatted(i.fullName() ,i.englishName());
+        return "Đã xóa %s [ %s # %s ]".formatted(staffRepo.getRepo().name(), i.fullName() ,i.englishName());
     }
 }

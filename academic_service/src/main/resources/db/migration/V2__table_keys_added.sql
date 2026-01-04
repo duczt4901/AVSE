@@ -35,6 +35,3 @@ ALTER TABLE academic.syllabus_item
 -- UNIQUE --
 ALTER TABLE academic.syllabus_item
     ADD CONSTRAINT uq_syllabus_item__syllabus_id__ordinal UNIQUE(syllabus_id, ordinal);
-
-ALTER TABLE academic.course
-    ADD CONSTRAINT uq_course__sub_level_id__learning_type UNIQUE(sub_level_id, learning_type);

@@ -6,5 +6,8 @@ import com.common.jpa.NamedRepository;
 
 public interface LevelRepo extends BaseStringIdRepository<Level>, NamedRepository {
     @Override
-    default String entityName(){return "Trình độ";}
+    default String name(){return "Trình độ";}
+
+    @Override
+    default String entity(){return "Level";}
 }

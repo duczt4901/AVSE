@@ -8,5 +8,8 @@ import org.springframework.stereotype.Repository;
 @Repository
 public interface SubLevelRepo extends BaseStringIdRepository<SubLevel>, NamedRepository {
     @Override
-    default String entityName(){return "Cấp";}
+    default String name(){return "Cấp";}
+
+    @Override
+    default String entity(){return "Sub Level";}
 }

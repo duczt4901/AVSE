@@ -14,7 +14,7 @@ import java.util.List;
 
 @RestController
 @RequiredArgsConstructor
-@RequestMapping("/activity")
+@RequestMapping("/sub-level")
 public class SubLevelController {
     private final SubLevelService subLevelService;
 
@@ -57,6 +57,4 @@ public class SubLevelController {
                 .status(HttpStatus.OK)
                 .body(ApiResponse.ok(message));
     }
-
-
 }

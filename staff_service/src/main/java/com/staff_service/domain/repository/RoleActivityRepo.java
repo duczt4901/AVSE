@@ -10,9 +10,12 @@ import org.springframework.stereotype.Repository;
 public interface RoleActivityRepo extends BaseEmbeddedIdRepository<RoleActivity, RoleActivityEmbeddedId>, NamedRepository {
 
     @Override
-    default String entityName() {
+    default String name() {
         return "Chức năng";
     }
+
+    @Override
+    default String entity(){return "Role Activity";}
 
     @Override
     default String buildExistsMessage(RoleActivityEmbeddedId id) {

@@ -67,6 +67,6 @@ public class SubLevelService implements SubLevelServiceInterface {
     public String delete(String id) {
         SubLevel entity = subLevelRepo.getThisEntityIfIdExist(id);
         subLevelRepo.delete(entity);
-        return "Đã xóa " + subLevelRepo.getEntityName() + "["+id+"]";
+        return "Đã xóa " + subLevelRepo.getRepo().name() + " ["+id+"]";
     }
 }

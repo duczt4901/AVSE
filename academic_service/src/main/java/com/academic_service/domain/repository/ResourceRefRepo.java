@@ -6,5 +6,8 @@ import com.common.jpa.NamedRepository;
 
 public interface ResourceRefRepo extends BaseRepository<ResourceRef, Integer>, NamedRepository {
     @Override
-    default String entityName(){return "Tài liệu";}
+    default String name(){return "Tài liệu";}
+
+    @Override
+    default String entity(){return "Resource Ref";}
 }

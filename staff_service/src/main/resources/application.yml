@@ -1,18 +1,22 @@
 server:
   port: 8081
 
+services:
+  staff:
+    base-url: http://localhost:8081
+
 spring:
   application:
     name: staff-service
   datasource:
-    url: jdbc:postgresql://localhost:5432/avse?currentSchema=staff
+    url: jdbc:postgresql://localhost:5433/staff
     username: adm
     password: pass
     driver-class-name: org.postgresql.Driver
 
   jpa:
     hibernate:
-      ddl-auto: validate
+      ddl-auto: create-drop
     show-sql: true
     properties:
       hibernate:
@@ -25,6 +29,26 @@ spring:
     locations: classpath:db/migration
     baseline-on-migrate: true
     schemas: staff
+
+  kafka:
+    bootstrap-servers: localhost:9092
+
+    consumer:
+      group-id: staff-service
+      auto-offset-reset: earliest
+      key-deserializer: org.apache.kafka.common.serialization.StringDeserializer
+      value-deserializer: org.springframework.kafka.support.serializer.JsonDeserializer
+      properties:
+        spring.json.trusted.packages: "*"
+
+    producer:
+      key-serializer: org.apache.kafka.common.serialization.StringSerializer
+      value-serializer: org.springframework.kafka.support.serializer.JsonSerializer
+      properties:
+        spring.json.add.type.headers: true
+
+    listener:
+      missing-topics-fatal: false
 
 eureka:
   client:

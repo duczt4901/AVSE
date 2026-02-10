@@ -1,0 +1,32 @@
+spring:
+  cache:
+    type: caffeine
+    caffeine:
+      spec: maximumSize=10000,expireAfterWrite=10m
+
+resilience4j:
+  timelimiter:
+    instances:
+      staffIdentity:
+        timeoutDuration: 300ms
+        cancelRunningFuture: true
+  circuitbreaker:
+    instances:
+      staffIdentity:
+        slidingWindowType: COUNT_BASED
+        slidingWindowSize: 20
+        minimumNumberOfCalls: 10
+        failureRateThreshold: 50
+        slowCallRateThreshold: 50
+        slowCallDurationThreshold: 300ms
+        waitDurationInOpenState: 10s
+        permittedNumberOfCallsInHalfOpenState: 3
+  retry:
+    instances:
+      staffIdentity:
+        maxAttempts: 2
+        waitDuration: 50ms
+        retryExceptions:
+          - java.io.IOException
+          - org.springframework.web.reactive.function.client.WebClientRequestException
+          - java.util.concurrent.TimeoutException

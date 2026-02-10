@@ -133,12 +133,10 @@ public class GlobalExceptionHandler extends ResponseEntityExceptionHandler {
                 .getFieldErrors()
                 .stream()
                 .map(err -> {
-                    assert err.getDefaultMessage() != null;
-                    assert err.getRejectedValue() != null;
                     return Map.of(
                             "field", err.getField(),
-                            "message", err.getDefaultMessage(),
-                            "rejectedValue", err.getRejectedValue()
+                            "message", Objects.requireNonNull(err.getDefaultMessage()),
+                            "rejectedValue", Objects.requireNonNull(err.getRejectedValue())
                     );
                 })
                 .toList();
@@ -161,7 +159,7 @@ public class GlobalExceptionHandler extends ResponseEntityExceptionHandler {
          @PathVariable @Size(max=...)
 
        Vi phạm:
-        - Method: /staff/detail/{id}
+        - Method: /staff/{id}/detail
         - provided: /staff/detail
 
        FE cũng nhận lại danh sách field sai giống trường hợp @Valid.
@@ -314,7 +312,7 @@ public class GlobalExceptionHandler extends ResponseEntityExceptionHandler {
 
     /* =====================================================
        8. THIẾU PATH VARIABLE → 500/400
-          Ví dụ: mapping /staff/detail/{id} mà không có id trong thực tế
+          Ví dụ: mapping /staff/{id}/detail mà không có id trong thực tế
        =====================================================
     */
     @Override
@@ -346,14 +344,13 @@ public class GlobalExceptionHandler extends ResponseEntityExceptionHandler {
         ErrorCode ec = ErrorCode.BAD_REQUEST;
 
         String field = ex.getName();
-        Object provided = ex.getValue();
+        String provided = Objects.toString(ex.getValue(), "null");
 
         // Dùng custom resolver để đổi kiểu sang tiếng Việt
         String expectedType = ex.getRequiredType() != null
                 ? CustomTypeName.typeToVietnameseResolver(ex.getRequiredType())
                 : "Không xác định";
 
-        assert provided != null;
         Map<String, Object> typeError = Map.of(
                 "field", field,
                 "providedValue", provided,
@@ -401,52 +398,68 @@ public class GlobalExceptionHandler extends ResponseEntityExceptionHandler {
     @ExceptionHandler(DataIntegrityViolationException.class)
     public ResponseEntity<ApiResponse<Void>> handleDataIntegrity(DataIntegrityViolationException ex) {
 
-        String constraintName = extractConstraintName(ex);       // pk_staff, uq_staff__email, ...
-        String sqlState       = extractSqlState(ex);             // 23505, 23503, ...
-        String detail         = extractDetailMessage(ex);        // message chi tiết từ PG
-        String violatedValue  = extractViolatedValue(detail);    // abc@example.com, ...
+        String constraintName = Objects.toString(extractConstraintName(ex), "null");
+        String sqlState       = Objects.toString(extractSqlState(ex), "null");
+        String detail         = Objects.toString(extractDetailMessage(ex), "null");
+
+        String violatedValue;
+        if ("null".equals(detail)) {
+            violatedValue = "null";
+        } else {
+            try {
+                violatedValue = Objects.toString(extractViolatedValue(detail), "null");
+            } catch (Exception ignore) {
+                violatedValue = "null";
+            }
+        }
 
         ConstraintFactory cf = ConstraintFactory.fromName(constraintName);
 
-        // Nếu không tìm được constraint -> fallback chung
+        // fallback theo sqlState nếu không map được constraint
         if (cf == null) {
-            assert constraintName != null;
-            assert detail != null;
+            ErrorCode code = switch (sqlState) {
+                case "23505" -> ErrorCode.UNIQUE_VIOLATION;
+                case "23503" -> ErrorCode.RELATION_IN_USE;
+                case "23502" -> ErrorCode.BAD_REQUEST;
+                default      -> ErrorCode.CONFLICT;
+            };
+
             return ResponseEntity
-                    .status(HttpStatus.BAD_REQUEST)
+                    .status(code.getStatus())
                     .body(ApiResponse.error(
-                            ErrorCode.DATA_INTEGRITY.name(),
+                            code.name(),
                             "Lỗi toàn vẹn dữ liệu",
-                            Map.of( "constraint",   constraintName,
-                                    "detail",       detail)
+                            Map.of(
+                                    "constraint", constraintName,
+                                    "sqlState", sqlState,
+                                    "detail", detail
+                            )
                     ));
         }
-        // Dùng ErrorCode mặc định từ enum
+
         ErrorCode code;
         String msg;
+
+        boolean hasValue = !"null".equals(violatedValue);
         switch (cf.getType()) {
             case UQ -> {
-                msg = "%s [%s] đã tồn tại".formatted(
-                    cf.getDisplayName(),
-                    violatedValue != null ? violatedValue : ""
-                );
                 code = ErrorCode.UNIQUE_VIOLATION;
+                msg = hasValue
+                        ? "%s [%s] đã tồn tại".formatted(cf.getDisplayName(), violatedValue)
+                        : "%s đã tồn tại".formatted(cf.getDisplayName());
             }
             case FK -> {
-                msg = "%s đang được tham chiếu %s".formatted(
-                    cf.getDisplayName(),
-                    violatedValue != null ? violatedValue : ""
-                );
                 code = ErrorCode.RELATION_IN_USE;
+                msg = hasValue
+                        ? "%s đang được tham chiếu (%s)".formatted(cf.getDisplayName(), violatedValue)
+                        : "%s đang được tham chiếu".formatted(cf.getDisplayName());
             }
             default -> {
-                msg = "Vi phạm ràng buộc %s".formatted(cf.getDisplayName());
                 code = ErrorCode.CONFLICT;
+                msg = "Vi phạm ràng buộc %s".formatted(cf.getDisplayName());
             }
-
         }
-        assert violatedValue != null;
-        assert sqlState != null;
+
         return ResponseEntity
                 .status(code.getStatus())
                 .body(ApiResponse.error(
@@ -459,6 +472,7 @@ public class GlobalExceptionHandler extends ResponseEntityExceptionHandler {
                         )
                 ));
     }
+
 
 
     // =====================================================

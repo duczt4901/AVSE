@@ -12,6 +12,7 @@ import org.mapstruct.MappingTarget;
 @Mapper(componentModel = "spring")
 public interface LevelMapper extends BaseMapper {
 
+    @Mapping(target = "subLevels", ignore = true)
     @Mapping(target = "id", qualifiedByName = "baseResolveId")
     @Mapping(target = "displayName", qualifiedByName = "baseResolveText")
     Level toModel(LevelReq req);
@@ -20,5 +21,6 @@ public interface LevelMapper extends BaseMapper {
 
     @Mapping(target = "id", ignore = true)
     @Mapping(target = "displayName", qualifiedByName = "baseResolveText")
+    @Mapping(target = "subLevels", ignore = true)
     void update(@MappingTarget Level entity, LevelUpdateReq req);
 }

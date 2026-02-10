@@ -33,7 +33,7 @@ public class ResourceTypeController {
                 .body(ApiResponse.ok(res));
     }
 
-    @GetMapping("/detail/{id}")
+    @GetMapping("/{id}/detail")
     public ResponseEntity<ApiResponse<ResourceTypeDetailedRes>> getByIdDetailed(@PathVariable String id) {
         ResourceTypeDetailedRes res = resourceTypeLuService.getByIdDetailed(id);
         return ResponseEntity

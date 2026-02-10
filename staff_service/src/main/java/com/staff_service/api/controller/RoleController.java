@@ -33,7 +33,7 @@ public class RoleController {
                 .body(ApiResponse.ok(res));
     }
 
-    @GetMapping("/detail/{id}")
+    @GetMapping("/{id}/detail")
     public ResponseEntity<ApiResponse<RoleDetailedRes>> getByIdDetailed(@PathVariable String id) {
         RoleDetailedRes res = roleService.getByIdDetailed(id);
         return ResponseEntity

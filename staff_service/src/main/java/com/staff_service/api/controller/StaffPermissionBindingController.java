@@ -35,7 +35,7 @@ public class StaffPermissionBindingController {
                 .body(ApiResponse.ok(res));
     }
 
-    @GetMapping("/detail/{id}")
+    @GetMapping("/{id}/detail")
     public ResponseEntity<ApiResponse<StaffPermissionBindingDetailedRes>> getByIdDetailed(@PathVariable UUID id) {
         StaffPermissionBindingDetailedRes res = spbService.getByIdDetailed(id);
         return ResponseEntity

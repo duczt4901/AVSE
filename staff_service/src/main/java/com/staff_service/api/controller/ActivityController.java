@@ -33,7 +33,7 @@ public class ActivityController {
                 .body(ApiResponse.ok(res));
     }
 
-    @GetMapping("/detail/{id}")
+    @GetMapping("/{id}/detail")
     public ResponseEntity<ApiResponse<ActivityDetailedRes>> getByIdDetailed(@PathVariable String id) {
         ActivityDetailedRes res = activityService.getByIdDetailed(id);
         return ResponseEntity

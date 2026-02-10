@@ -14,8 +14,8 @@ import java.util.UUID;
 @NoArgsConstructor
 @AllArgsConstructor
 public class Syllabus {
+
     @Id
-    @GeneratedValue(strategy = GenerationType.UUID)
     @Column(name = "course_id")
     private UUID courseId;
 

@@ -14,7 +14,6 @@ import java.util.stream.Collectors;
 @Mapper(componentModel = "spring")
 public interface StaffMapper extends BaseMapper{
 
-    // Create entity từ req
     @Mapping(target = "fullName",           qualifiedByName = "baseResolveText")
     @Mapping(target = "englishName",        qualifiedByName = "baseResolveText")
     @Mapping(target = "email",              qualifiedByName = "baseResolveEmail")
@@ -27,8 +26,6 @@ public interface StaffMapper extends BaseMapper{
     @Mapping(target = "status",             expression = "java(StaffStatus.safeFromCode(req.getStatus()))")
     Staff toModel(StaffReq req);
 
-
-    // Entity -> Response
     @Mapping(target = "statusCode",       source = "status.code")
     StaffRes toRes(Staff e);
 

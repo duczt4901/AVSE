@@ -12,6 +12,8 @@ public interface StaffServiceInterface {
 
 //    List<StaffRes> getAll();
 
+    IdentityRes getIdentity(UUID id);
+
     StaffDetailedRes getByIdDetailed(UUID id);
 
     StaffRes getById(UUID id);

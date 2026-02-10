@@ -20,7 +20,6 @@ public enum ConstraintFactory {
 
     PK_STAFF            (ConstraintType.PK, "pk_staff",         "Nhân sự"),
 
-
 // -------- Academic Service --------
     PK_ACADEMIC_YEAR    (ConstraintType.PK, "pk_academic_year", "Năm học"),
     PK_SEASON           (ConstraintType.PK, "pk_season",        "Mùa học"),
@@ -35,6 +34,18 @@ public enum ConstraintFactory {
     PK_ROOM             (ConstraintType.PK, "pk_room",          "Phòng học"),
     PK_LEVEL            (ConstraintType.PK, "pk_level",         "Cấp"),
     PK_SUB_LEVEL        (ConstraintType.PK, "pk_sub_level",     "Trình độ"),
+
+// -------- Student Service --------
+    PK_GUARDIAN                 (ConstraintType.PK, "pk_guardian",                    "Người giám hộ"),
+    PK_STUDENT_PROFILE          (ConstraintType.PK, "pk_student_profile",             "Hồ sơ học viên"),
+    PK_CAMBRIDGE                (ConstraintType.PK, "pk_cambridge",                   "Cambridge"),
+    PK_TERM_ENROLLMENT_STATUS   (ConstraintType.PK, "pk_term_enrollment_status_type", "Trạng thái ghi danh"),
+    PK_TERM_ENROLLMENT          (ConstraintType.PK, "pk_term_enrollment",             "Ghi danh kỳ học"),
+    PK_TICKET_TYPE              (ConstraintType.PK, "pk_ticket_type",                 "Loại vé/phiếu"),
+    PK_DEFER_TICKET             (ConstraintType.PK, "pk_defer_ticket",                "Phiếu bảo lưu"),
+    PK_TERM_ENROLLMENT_EVENT    (ConstraintType.PK, "pk_tee",                         "Lịch sử ghi danh"),
+
+
 
 
 
@@ -57,20 +68,42 @@ public enum ConstraintFactory {
     FK_SYLLABUS_ITEM__SYLLABUS_ID       (ConstraintType.FK, "fk_syllabus_item__syllabus_id",    "Giáo trình của tương ứng của chương"),
     FK_SYLLABUS_ITEM__RESOURSE_REF_ID   (ConstraintType.FK, "fk_syllabus_item__resource_ref_id","Tài liệu tương ứng của chương"),
 
+// -------- Student Service --------
+    FK_STUDENT_PROFILE__GUARDIAN_ID          (ConstraintType.FK, "fk_student_profile__guardian_id",          "Hồ sơ học viên - Người giám hộ"),
+    FK_CAMBRIDGE__STUDENT_PROFILE_ID         (ConstraintType.FK, "fk_cambridge__student_profile_id",         "Cambridge - Hồ sơ học viên"),
+
+    FK_TERM_ENROLLMENT__STATUS_TYPE_ID       (ConstraintType.FK, "fk_term_enrollment__status_type_id",       "Ghi danh - Trạng thái"),
+    FK_TERM_ENROLLMENT__STUDENT_PROFILE_ID   (ConstraintType.FK, "fk_term_enrollment__student_profile_id",   "Ghi danh - Học viên"),
+
+    FK_DEFER_TICKET__TERM_ENROLLMENT_ID      (ConstraintType.FK, "fk_defer_ticket__term_enrollment_id",      "Phiếu bảo lưu - Ghi danh"),
+    FK_DEFER_TICKET__TICKET_TYPE_ID          (ConstraintType.FK, "fk_defer_ticket__ticket_type_id",          "Phiếu bảo lưu - Loại vé/phiếu"),
+
+    FK_TEE__TERM_ENROLLMENT_ID               (ConstraintType.FK, "fk_tee__term_enrollment_id",               "Lịch sử ghi danh - Ghi danh"),
+    FK_TEE__FROM_STATUS_TYPE_ID              (ConstraintType.FK, "fk_tee__from_status_type_id",              "Lịch sử ghi danh - Trạng thái trước"),
+    FK_TEE__TO_STATUS_TYPE_ID                (ConstraintType.FK, "fk_tee__to_status_type_id",                "Lịch sử ghi danh - Trạng thái sau"),
+    FK_TEE__DEFER_TICKET_ID                  (ConstraintType.FK, "fk_tee__defer_ticket_id",                  "Lịch sử ghi danh - Phiếu bảo lưu"),
+    FK_TEE__STAFF_ID                         (ConstraintType.FK, "fk_tee__staff_id",                         "Lịch sử ghi danh - Nhân sự"),
+
 
 
 // ================ Unique Keys ================
 // -------- Staff Service --------
-    UQ_STAFF__EMAIL                      (ConstraintType.UQ, "uq_staff__email", "Email"),
-    UQ_STAFF__PHONE                      (ConstraintType.UQ, "uq_staff__phone", "Số điện thoại"),
-    UQ_STAFF__FULLNAME_ENGLISHNAME       (ConstraintType.UQ, "uq_staff__full_name__english_name", "Tên # Name"),
-    UQ_SPB__STAFF_ID__ROLE_ID__RESOURCE_TYPE_ID (
-            ConstraintType.UQ,
-            "uq_spb__staff_id__role_id__resource_type_id__resource_indexing",
-            "phân quyền duy nhất"),
+    UQ_STAFF__EMAIL                                 (ConstraintType.UQ, "uq_staff__email",                                                  "Email"),
+    UQ_STAFF__PHONE                                 (ConstraintType.UQ, "uq_staff__phone",                                                  "Số điện thoại"),
+    UQ_STAFF__FULLNAME_ENGLISHNAME                  (ConstraintType.UQ, "uq_staff__full_name__english_name",                                "Tên # Name"),
+    UQ_SPB__STAFF_ID__ROLE_ID__RESOURCE_TYPE_ID     (ConstraintType.UQ, "uq_spb__staff_id__role_id__resource_type_id__resource_indexing",   "phân quyền duy nhất"),
 
 // -------- Academic Service --------
-    UQ_SYLLABUS_ITEM__SYLLABUS_ID__ORDINAL  (ConstraintType.UQ, "uq_syllabus_item__syllabus_id__ordinal", "Đánh số chương ");
+    UQ_SYLLABUS_ITEM__SYLLABUS_ID__ORDINAL  (ConstraintType.UQ, "uq_syllabus_item__syllabus_id__ordinal", "Đánh số chương "),
+
+// -------- Student Service --------
+    UQ_TICKET_TYPE__DISPLAY_NAME             (ConstraintType.UQ, "uq_ticket_type__display_name",                         "Tên loại vé/phiếu"),
+    UQ_DEFER_TICKET__TERM_ENROLLMENT_ID      (ConstraintType.UQ, "uq_defer_ticket__term_enrollment_id",                  "Ghi danh chỉ có 1 phiếu bảo lưu"),
+    UQ_TERM_ENROLLMENT__STUDENT_PROFILE__TERM(
+            ConstraintType.UQ,
+            "uq_term_enrollment__student_profile_id__term_id",
+            "Học viên chỉ ghi danh 1 lần/kỳ"
+    );
 
 
 // ================ EOF ================

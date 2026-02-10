@@ -1,0 +1,32 @@
+### Create staff
+POST http://localhost:8080/staff/staff
+Content-Type: application/json
+
+{
+  "fullName": "Nguyễn Viết Đức",
+  "englishName": "Jonny Wick",
+  "birthday": "2001-09-04",
+  "gender": true,
+  "email": "DucsMail@example.com",
+  "phone": "0901224567",
+  "address": "123, đường ABC, quận 456, Thành phố XYZ",
+  "status": "active",
+  "note": "Lorem Ipsum is simply dummy text of the printing and typesetting industry. Lorem Ipsum has been the industry's standard dummy text ever since the 1500s."
+}
+> {%
+    const id = response.body.data.id;
+    client.global.set("ducStaffId", id);
+    console.log("Saved ducStaffId =", id);
+%}
+
+### Staff Identity
+GET http://localhost:8080/staff/staff/identity/{{ducStaffId}}
+
+### Get staff
+GET http://localhost:8083/defer-ticket/d3d2eefc-28a7-48ce-992d-da92881be872
+
+### Get staff
+GET http://localhost:8083/cambridge
+
+### Staff Identity
+GET http://localhost:8081/staff/identity/d3d2eefc-28a7-48ce-992d-da92881be872

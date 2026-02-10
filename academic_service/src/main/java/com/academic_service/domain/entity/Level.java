@@ -3,6 +3,8 @@ package com.academic_service.domain.entity;
 import jakarta.persistence.*;
 import lombok.*;
 
+import java.util.List;
+
 
 @Entity
 @Table(name = "level", schema = "academic")
@@ -18,4 +20,7 @@ public class Level {
 
     @Column(name = "display_name", nullable = false, length = 64)
     private String displayName;
+
+    @OneToMany(mappedBy = "level", fetch = FetchType.LAZY)
+    private List<SubLevel> subLevels;
 }

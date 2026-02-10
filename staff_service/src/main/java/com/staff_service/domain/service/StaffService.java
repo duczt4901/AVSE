@@ -33,6 +33,12 @@ public class StaffService implements StaffServiceInterface {
     }
 
     @Override
+    public IdentityRes getIdentity(UUID id) {
+        Staff entity = staffRepo.getThisEntityIfIdExist(id);
+        return staffMapper.toIdentityRes(entity);
+    }
+
+    @Override
     @Transactional(readOnly = true)
     public StaffRes getById(UUID id) {
         Staff entity = staffRepo.getThisEntityIfIdExist(id);

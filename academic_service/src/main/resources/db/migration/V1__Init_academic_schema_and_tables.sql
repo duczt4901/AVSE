@@ -1,5 +1,5 @@
 
-CREATE SCHEMA IF NOT EXISTS staff;
+CREATE SCHEMA IF NOT EXISTS academic;
 
 -- ==========================================
 -- YEAR

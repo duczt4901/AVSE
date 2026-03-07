@@ -9,14 +9,14 @@ spring:
   application:
     name: academic-service
   datasource:
-    url: jdbc:postgresql://localhost:5432/avse?currentSchema=academic
+    url: jdbc:postgresql://localhost:5434/academic
     username: adm
     password: pass
     driver-class-name: org.postgresql.Driver
 
   jpa:
     hibernate:
-      ddl-auto: create-drop
+      ddl-auto: validate
     show-sql: true
     properties:
       hibernate:

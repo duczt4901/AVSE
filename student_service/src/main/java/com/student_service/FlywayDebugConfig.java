@@ -1,4 +1,4 @@
-package com.staff_service;
+package com.student_service;
 
 import org.flywaydb.core.Flyway;
 import org.springframework.boot.CommandLineRunner;

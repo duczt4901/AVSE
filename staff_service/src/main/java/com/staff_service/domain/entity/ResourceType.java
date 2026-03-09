@@ -20,7 +20,7 @@ public class ResourceType {
     @Column(name = "display_name", length = 64, nullable = false)
     private String displayName;
 
-    @Column(name = "is_active")
+    @Column(name = "is_active", nullable = false)
     private boolean active;
 
     @OneToMany(mappedBy = "resourceType")

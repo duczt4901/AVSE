@@ -44,6 +44,6 @@ public class SyllabusItem {
     private Syllabus syllabus;
 
     @ManyToOne(fetch = FetchType.LAZY)
-    @JoinColumn(name = "resource_ref_id")
+    @JoinColumn(name = "resource_ref_id", nullable = false)
     private ResourceRef resource;
 }

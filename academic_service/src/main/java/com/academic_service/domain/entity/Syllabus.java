@@ -19,11 +19,6 @@ public class Syllabus {
     @Column(name = "course_id")
     private UUID courseId;
 
-    @OneToOne(fetch = FetchType.LAZY)
-    @MapsId
-    @JoinColumn(name = "course_id")
-    private Course course;
-
     @Column(name = "title", nullable = false)
     private String title;
 
@@ -33,4 +28,9 @@ public class Syllabus {
     @Enumerated(EnumType.STRING)
     @Column(name = "status",nullable = false)
     private SyllabusStatus status;
+
+    @OneToOne(fetch = FetchType.LAZY)
+    @MapsId
+    @JoinColumn(name = "course_id")
+    private Course course;
 }

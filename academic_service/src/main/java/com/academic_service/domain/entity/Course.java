@@ -22,10 +22,10 @@ public class Course {
     @Column(name = "display_name", nullable = false, length = 255)
     private String displayName;
 
-    @Column(name = "price")
+    @Column(name = "price", nullable = false)
     private Integer price;
 
-    @Column(name = "target_session_count")
+    @Column(name = "target_session_count", nullable = false)
     private Integer targetSessionCount;
 
     @Enumerated(EnumType.STRING)

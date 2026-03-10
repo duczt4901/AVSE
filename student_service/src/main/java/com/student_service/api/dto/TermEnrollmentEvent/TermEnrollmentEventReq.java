@@ -5,6 +5,15 @@ import jakarta.validation.constraints.NotNull;
 import java.time.OffsetDateTime;
 import java.util.UUID;
 
+import lombok.AllArgsConstructor;
+import lombok.Builder;
+import lombok.Getter;
+import lombok.NoArgsConstructor;
+
+@Builder
+@Getter
+@NoArgsConstructor
+@AllArgsConstructor
 public class TermEnrollmentEventReq {
     @NotNull(message = "{TermEnrollmentEvent.eventAtSessionOrdinal.notNull}")
     private OffsetDateTime eventAtSessionOrdinal;

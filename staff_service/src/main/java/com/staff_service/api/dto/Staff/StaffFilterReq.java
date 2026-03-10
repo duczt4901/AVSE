@@ -1,6 +1,6 @@
 package com.staff_service.api.dto.Staff;
 
-import com.staff_service.domain.entity.Enums.StaffStatus;
+import com.staff_service.domain.entity.enums.StaffStatus;
 import lombok.Data;
 import org.springframework.data.domain.PageRequest;
 import org.springframework.data.domain.Pageable;

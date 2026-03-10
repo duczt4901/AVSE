@@ -1,4 +1,4 @@
-package com.staff_service.domain.entity.Enums;
+package com.staff_service.domain.entity.enums;
 
 import com.common.error.BadRequestException;
 import lombok.Getter;

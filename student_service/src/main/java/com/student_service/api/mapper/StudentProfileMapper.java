@@ -4,7 +4,6 @@ import com.common.mapper.BaseMapper;
 import com.student_service.api.dto.StudentProfile.StudentIdentity;
 import com.student_service.api.dto.StudentProfile.StudentProfileReq;
 import com.student_service.api.dto.StudentProfile.StudentProfileRes;
-import com.student_service.domain.entity.Guardian;
 import com.student_service.domain.entity.StudentProfile;
 import org.mapstruct.Mapper;
 import org.mapstruct.Mapping;

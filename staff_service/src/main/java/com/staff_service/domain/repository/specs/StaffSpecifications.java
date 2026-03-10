@@ -1,7 +1,7 @@
 package com.staff_service.domain.repository.specs;
 
 import com.staff_service.api.dto.Staff.StaffFilterReq;
-import com.staff_service.domain.entity.Enums.StaffStatus;
+import com.staff_service.domain.entity.enums.StaffStatus;
 import com.staff_service.domain.entity.Role;
 import com.staff_service.domain.entity.Staff;
 import com.staff_service.domain.entity.StaffPermissionGlobal;

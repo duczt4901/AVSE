@@ -1,13 +1,20 @@
 package com.student_service.api.dto.TermEnrollment;
 
 import jakarta.validation.constraints.NotNull;
+import lombok.AllArgsConstructor;
+import lombok.Builder;
+import lombok.Getter;
+import lombok.NoArgsConstructor;
 
 import java.time.LocalDate;
 import java.time.OffsetDateTime;
 import java.util.UUID;
 
+@Builder
+@Getter
+@NoArgsConstructor
+@AllArgsConstructor
 public class TermEnrollmentReq {
-    private String statusTypeId;
 
     @NotNull(message = "{TermEnrollment.studentProfileId.notNull}")
     private UUID studentProfileId;
@@ -20,6 +27,8 @@ public class TermEnrollmentReq {
 
     @NotNull(message = "{TermEnrollment.subscriptionId.notNull}")
     private UUID subscriptionId;
+
+    private String termEnrollmentStatusTypeId;
 
     private OffsetDateTime createdAt;
 

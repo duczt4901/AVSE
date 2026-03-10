@@ -2,7 +2,7 @@ package com.staff_service.api.mapper;
 
 import com.common.mapper.BaseMapper;
 import com.staff_service.api.dto.Staff.*;
-import com.staff_service.domain.entity.Enums.StaffStatus;
+import com.staff_service.domain.entity.enums.StaffStatus;
 import com.staff_service.domain.entity.Staff;
 import com.staff_service.domain.entity.StaffPermissionGlobal;
 import org.mapstruct.*;

@@ -8,13 +8,9 @@ import java.util.UUID;
 
 public record TermEnrollmentRes(
     UUID id,
-    String statusTypeId,
+    String termEnrollmentStatusTypeId,
     UUID studentProfileId,
     UUID termId,
     UUID classId,
-    UUID subscriptionId,
-    OffsetDateTime createdAt,
-    OffsetDateTime activatedAt,
-    LocalDate completedAt,
     String note
 ) {}

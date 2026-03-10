@@ -1,6 +1,6 @@
 package com.staff_service.domain.entity;
 
-import com.staff_service.domain.entity.Enums.StaffStatus;
+import com.staff_service.domain.entity.enums.StaffStatus;
 import jakarta.persistence.*;
 import lombok.*;
 

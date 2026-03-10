@@ -37,7 +37,7 @@ public class TermEnrollment {
             nullable = false,
             foreignKey = @ForeignKey(name = "fk_term_enrollment__status_type_id")
     )
-    private TermEnrollmentStatusType statusType;
+    private TermEnrollmentStatusType termEnrollmentStatusType;
 
     @ManyToOne(fetch = FetchType.LAZY)
     @JoinColumn(

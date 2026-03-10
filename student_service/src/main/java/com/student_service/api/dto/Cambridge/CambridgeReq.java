@@ -1,7 +1,6 @@
 package com.student_service.api.dto.Cambridge;
 
 import jakarta.validation.constraints.NotNull;
-import jakarta.validation.constraints.Size;
 import lombok.AllArgsConstructor;
 import lombok.Builder;
 import lombok.Getter;
@@ -21,7 +20,6 @@ public class CambridgeReq {
     private LocalDate examDate;
 
     @NotNull(message = "{Cambridge.shield.notNull}")
-    @Size(message = "{Cambridge.shield.size}")
     private Long shield;
 
     private String note;

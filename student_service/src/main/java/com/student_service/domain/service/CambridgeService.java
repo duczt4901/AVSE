@@ -12,7 +12,6 @@ import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
 
 import java.util.List;
-import java.util.UUID;
 
 @RequiredArgsConstructor
 @Service
@@ -49,7 +48,7 @@ public class CambridgeService implements CambridgeServiceInterface {
     @Transactional(readOnly = true)
     public CambridgeDetailedRes getByIdDetailed(Long id) {
         Cambridge entity = cambridgeRepo.getThisEntityIfIdExist(id);
-        StudentIdentity identity = studentProfileRepo.getIdentity(UUID.fromString(id.toString()));
+        StudentIdentity identity = studentProfileRepo.getIdentity(entity.getStudentProfile().getId());
         return cambridgeMapper.toDetailed(entity, identity);
     }
 
@@ -57,6 +56,9 @@ public class CambridgeService implements CambridgeServiceInterface {
     @Transactional
     public CambridgeRes create(CambridgeReq req) {
         Cambridge entity = cambridgeMapper.toModel(req);
+
+        entity.setStudentProfile(studentProfileRepo.getThisEntityIfIdExist(req.getStudentProfileId()));
+
         Cambridge saved = cambridgeRepo.save(entity);
         return cambridgeMapper.toRes(saved);
     }
@@ -65,6 +67,9 @@ public class CambridgeService implements CambridgeServiceInterface {
     @Transactional
     public CambridgeRes update(Long id, CambridgeUpdateReq req) {
         Cambridge entity = cambridgeRepo.getThisEntityIfIdExist(id);
+
+        if(req.getStudentProfileId() != null) entity.setStudentProfile(studentProfileRepo.getThisEntityIfIdExist(req.getStudentProfileId()));
+
         cambridgeMapper.update(entity, req);
         Cambridge updated = cambridgeRepo.save(entity);
         return cambridgeMapper.toRes(updated);

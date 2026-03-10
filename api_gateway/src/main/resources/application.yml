@@ -26,6 +26,12 @@ spring:
                 - Path=/academic/**
               filters:
                 - RewritePath=/academic/(?<segment>.*), /${segment}
+            - id: student-service
+              uri: lb://student-service
+              predicates:
+                - Path=/student/**
+              filters:
+                - RewritePath=/student/(?<segment>.*), /${segment}
 logging:
   level:
     org.springframework.cloud.gateway: DEBUG

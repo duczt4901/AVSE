@@ -21,7 +21,7 @@ public class TermEnrollmentStatusType {
     @Column(name = "display_name", length = 64, nullable = false)
     private String displayName;
 
-    @OneToMany(mappedBy = "statusType", fetch = FetchType.LAZY)
+    @OneToMany(mappedBy = "termEnrollmentStatusType", fetch = FetchType.LAZY)
     private Set<TermEnrollment> termEnrollments;
 
     @OneToMany(mappedBy = "fromStatusType", fetch = FetchType.LAZY)

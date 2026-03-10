@@ -4,14 +4,14 @@ import com.student_service.api.dto.DeferTicket.DeferTicketReq;
 import com.student_service.api.dto.DeferTicket.DeferTicketRes;
 import com.student_service.api.dto.DeferTicket.DeferTicketUpdateReq;
 
-import java.util.Set;
+import java.util.List;
 import java.util.UUID;
 
 public interface DeferTicketServiceInterface {
 
-    Set<DeferTicketRes> getAll();
+    List<DeferTicketRes> getAll();
 
-    DeferTicketRes getById(UUID staffId);
+    DeferTicketRes getById(Long id);
 
     DeferTicketRes create(DeferTicketReq req);
 

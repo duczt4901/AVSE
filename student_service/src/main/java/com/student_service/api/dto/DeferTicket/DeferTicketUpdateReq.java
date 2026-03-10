@@ -15,6 +15,9 @@ import java.util.UUID;
 @AllArgsConstructor
 public class DeferTicketUpdateReq {
 
+    @NotNull(message = "{DeferTicket.requestDate.notNull}")
+    private OffsetDateTime requestDate;
+
     @NotNull(message = "{DeferTicket.expectedReturnDate.notNull}")
     private OffsetDateTime expectedReturnDate;
 
@@ -30,7 +33,9 @@ public class DeferTicketUpdateReq {
 
     private String note;
 
+    @NotNull(message = "{DeferTicket.termEnrollment.notNull}")
+    private UUID termEnrollmentId;
+
     @NotNull(message = "{DeferTicket.ticketType.notNull}")
     private String ticketTypeId;
-
 }

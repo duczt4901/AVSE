@@ -1,0 +1,42 @@
+### Get all cambridge records
+GET http://localhost:8080/student/cambridge
+Accept: application/json
+
+### Get cambridge by id
+GET http://localhost:8080/student/cambridge/1
+Accept: application/json
+
+### Get all cambridge records with detail
+GET http://localhost:8080/student/cambridge/detailed
+Accept: application/json
+
+### Get cambridge detail by id
+GET http://localhost:8080/student/cambridge/1/detailed
+Accept: application/json
+
+### Create cambridge record
+POST http://localhost:8080/student/cambridge
+Content-Type: application/json
+
+{
+  "registeredDate": "2024-10-01",
+  "examDate": "2024-12-15",
+  "shield": 2,
+  "note": "Winter exam",
+  "studentProfileId": "72f8e7f3-a91b-4e0f-b8f2-b8f8ce8ac3d8"
+}
+
+### Update cambridge record
+PUT http://localhost:8080/student/cambridge/1
+Content-Type: application/json
+
+{
+  "registeredDate": "2024-10-02",
+  "examDate": "2024-12-20",
+  "shield": 3,
+  "note": "Rescheduled exam"
+}
+
+### Delete cambridge record
+DELETE http://localhost:8080/student/cambridge/1
+Accept: application/json

@@ -10,6 +10,7 @@ import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.*;
 
 import java.util.List;
+import java.util.UUID;
 
 @RestController
 @RequiredArgsConstructor
@@ -36,7 +37,7 @@ public class TermEnrollmentEventController {
 
     @PutMapping("/{id}")
     public ResponseEntity<ApiResponse<TermEnrollmentEventRes>> update(
-            @PathVariable Long id,
+            @PathVariable UUID id,
             @RequestBody @Valid TermEnrollmentEventReq req) {
         TermEnrollmentEventRes res = termEnrollmentEventService.update(req, id);
         return ResponseEntity
@@ -45,7 +46,7 @@ public class TermEnrollmentEventController {
     }
 
     @DeleteMapping("/{id}")
-    public ResponseEntity<ApiResponse<String>> delete(@PathVariable Long id) {
+    public ResponseEntity<ApiResponse<String>> delete(@PathVariable UUID id) {
         String res = termEnrollmentEventService.delete(id);
         return ResponseEntity
                 .status(HttpStatus.OK)

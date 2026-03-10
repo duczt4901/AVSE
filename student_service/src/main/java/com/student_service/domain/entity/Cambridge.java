@@ -16,8 +16,8 @@ public class Cambridge {
 
     @Id
     @GeneratedValue(strategy = GenerationType.IDENTITY)
-    @Column(name = "id", nullable = false, updatable = false)
-    private Long id;
+    @Column(name = "id", nullable = false)
+    private Integer id;
 
     @Column(name = "registered_date")
     private LocalDate registeredDate;

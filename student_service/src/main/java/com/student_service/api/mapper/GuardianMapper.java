@@ -8,7 +8,7 @@ import org.mapstruct.Mapper;
 import org.mapstruct.Mapping;
 import org.mapstruct.MappingTarget;
 
-import java.util.Set;
+import java.util.List;
 
 @Mapper(componentModel = "spring")
 public interface GuardianMapper extends BaseMapper {
@@ -23,5 +23,6 @@ public interface GuardianMapper extends BaseMapper {
     @Mapping(target = "studentProfiles",    ignore = true)
     void update(@MappingTarget Guardian entity, GuardianReq req);
 
-    GuardianDetailedRes toDetailed(Guardian entity, Set<StudentIdentity> studentProfiles);
+    @Mapping(target = "studentProfiles", source = "profiles")
+    GuardianDetailedRes toDetailed(Guardian entity, List<StudentIdentity> profiles);
 }

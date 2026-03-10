@@ -1,19 +1,16 @@
 package com.student_service.domain.service;
 
-import com.student_service.api.dto.StudentProfile.StudentIdentity;
-import com.student_service.api.dto.StudentProfile.StudentProfileReq;
-import com.student_service.api.dto.StudentProfile.StudentProfileRes;
+import com.student_service.api.dto.StudentProfile.*;
 import com.student_service.api.mapper.StudentProfileMapper;
-import com.student_service.domain.entity.Guardian;
 import com.student_service.domain.entity.StudentProfile;
+import com.student_service.domain.repository.GuardianRepo;
 import com.student_service.domain.repository.StudentProfileRepo;
 import com.student_service.domain.service.interfaces.StudentProfileServiceInterface;
 import lombok.RequiredArgsConstructor;
 import org.springframework.stereotype.Service;
 
-import java.util.Set;
+import java.util.List;
 import java.util.UUID;
-import java.util.stream.Collectors;
 
 @Service
 @RequiredArgsConstructor
@@ -21,21 +18,22 @@ public class StudentProfileService implements StudentProfileServiceInterface {
 
     private final StudentProfileRepo studentProfileRepo;
     private final StudentProfileMapper studentProfileMapper;
+    private final GuardianRepo guardianRepo;
 
     @Override
-    public Set<StudentProfileRes> getAll() {
+    public List<StudentProfileRes> getAll() {
         return studentProfileRepo.findAll()
                 .stream()
                 .map(studentProfileMapper::toRes)
-                .collect(Collectors.toSet());
+                .toList();
     }
 
     @Override
-    public Set<StudentProfileRes> getAllByGuardianId(UUID guardianId) {
+    public List<StudentProfileRes> getAllByGuardianId(UUID guardianId) {
         return studentProfileRepo.findAllByGuardianId(guardianId)
                 .stream()
                 .map(studentProfileMapper::toRes)
-                .collect(Collectors.toSet());
+                .toList();
     }
 
     @Override
@@ -52,13 +50,17 @@ public class StudentProfileService implements StudentProfileServiceInterface {
 
     @Override
     public StudentProfileRes create(StudentProfileReq req) {
-        StudentProfile saved = studentProfileRepo.save(studentProfileMapper.toModel(req));
-        return studentProfileMapper.toRes(saved);
+        StudentProfile entity = studentProfileMapper.toModel(req);
+
+        if(req.getGuardianId() != null) entity.setGuardian(guardianRepo.getThisEntityIfIdExist(req.getGuardianId()));
+
+        return studentProfileMapper.toRes(studentProfileRepo.save(entity));
     }
 
     @Override
     public StudentProfileRes update(UUID id, StudentProfileReq req) {
         StudentProfile entity = studentProfileRepo.getThisEntityIfIdExist(id);
+        if(req.getGuardianId() != null) entity.setGuardian(guardianRepo.getThisEntityIfIdExist(req.getGuardianId()));
         studentProfileMapper.update(entity, req);
         StudentProfile updated = studentProfileRepo.save(entity);
         return studentProfileMapper.toRes(updated);

@@ -4,7 +4,6 @@ import com.common.api.ApiResponse;
 import com.student_service.api.dto.DeferTicket.DeferTicketReq;
 import com.student_service.api.dto.DeferTicket.DeferTicketRes;
 import com.student_service.api.dto.DeferTicket.DeferTicketUpdateReq;
-import com.student_service.domain.entity.DeferTicket;
 import com.student_service.domain.service.interfaces.DeferTicketServiceInterface;
 import jakarta.validation.Valid;
 import lombok.RequiredArgsConstructor;
@@ -29,7 +28,7 @@ public class DeferTicketController {
     }
 
     @GetMapping("/{id}")
-    public ResponseEntity<ApiResponse<DeferTicketRes>> getById(@PathVariable Long id) {
+    public ResponseEntity<ApiResponse<DeferTicketRes>> getById(@PathVariable Integer id) {
         DeferTicketRes res = deferTicketService.getById(id);
         return ResponseEntity
                 .status(HttpStatus.OK)
@@ -46,7 +45,7 @@ public class DeferTicketController {
 
     @PutMapping("/{id}")
     public ResponseEntity<ApiResponse<DeferTicketRes>> update(
-            @PathVariable @Valid Long id,
+            @PathVariable @Valid Integer id,
             @RequestBody DeferTicketUpdateReq req) {
         DeferTicketRes res = deferTicketService.update(id, req);
         return ResponseEntity
@@ -55,7 +54,7 @@ public class DeferTicketController {
     }
 
     @DeleteMapping("/{id}")
-    public ResponseEntity<ApiResponse<String>> delete(@PathVariable Long id) {
+    public ResponseEntity<ApiResponse<String>> delete(@PathVariable Integer id) {
         String res = deferTicketService.delete(id);
         return ResponseEntity
                 .status(HttpStatus.OK)

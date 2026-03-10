@@ -2,14 +2,14 @@ package com.student_service.domain.service.interfaces;
 
 import com.student_service.api.dto.StudentProfile.*;
 
-import java.util.Set;
+import java.util.List;
 import java.util.UUID;
 
 public interface StudentProfileServiceInterface {
 
-    Set<StudentProfileRes> getAll();
+    List<StudentProfileRes> getAll();
 
-    Set<StudentProfileRes> getAllByGuardianId(UUID guardianId);
+    List<StudentProfileRes> getAllByGuardianId(UUID guardianId);
 
     StudentProfileRes getById(UUID id);
 

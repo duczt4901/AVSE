@@ -11,6 +11,7 @@ import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.*;
 
+import java.util.List;
 import java.util.Set;
 import java.util.UUID;
 
@@ -22,8 +23,8 @@ public class StudentProfileController {
     private final StudentProfileServiceInterface studentProfileService;
 
     @GetMapping
-    public ResponseEntity<ApiResponse<Set<StudentProfileRes>>> getAll() {
-        Set<StudentProfileRes> res = studentProfileService.getAll();
+    public ResponseEntity<ApiResponse<List<StudentProfileRes>>> getAll() {
+        List<StudentProfileRes> res = studentProfileService.getAll();
         return ResponseEntity
                 .status(HttpStatus.OK)
                 .body(ApiResponse.ok(res));
@@ -46,8 +47,8 @@ public class StudentProfileController {
     }
 
     @GetMapping("/guardian/{guardianId}")
-    public ResponseEntity<ApiResponse<Set<StudentProfileRes>>> getAllByGuardianId(@PathVariable UUID guardianId) {
-        Set<StudentProfileRes> res = studentProfileService.getAllByGuardianId(guardianId);
+    public ResponseEntity<ApiResponse<List<StudentProfileRes>>> getAllByGuardianId(@PathVariable UUID guardianId) {
+        List<StudentProfileRes> res = studentProfileService.getAllByGuardianId(guardianId);
         return ResponseEntity
                 .status(HttpStatus.OK)
                 .body(ApiResponse.ok(res));

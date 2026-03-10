@@ -23,7 +23,7 @@ Content-Type: application/json
   "examDate": "2024-12-15",
   "shield": 2,
   "note": "Winter exam",
-  "studentProfileId": "72f8e7f3-a91b-4e0f-b8f2-b8f8ce8ac3d8"
+  "studentProfileId": "2554b2c0-5ee5-4e11-8b70-5aa94956ebfd"
 }
 
 ### Update cambridge record

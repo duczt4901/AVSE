@@ -1,0 +1,43 @@
+### Get all ticket types
+GET http://localhost:8083/ticket-type
+Accept: application/json
+
+### Get ticket type by id
+GET http://localhost:8083/ticket-type/SICK
+Accept: application/json
+
+### Create ticket type
+POST http://localhost:8083/ticket-type
+Content-Type: application/json
+
+{
+  "id": "ABSENT_WITH_NO_PERMISSION",
+  "displayName": "Absent Without Permission",
+  "maxAbsentCount": 10,
+  "description": "Absence hasn't been approved"
+}
+
+### Create ticket type
+POST http://localhost:8083/ticket-type
+Content-Type: application/json
+
+{
+  "id": "ABSENT_WITH_PERMISSION",
+  "displayName": "Absent With Permission",
+  "maxAbsentCount": 10,
+  "description": "Absence approved by guardian"
+}
+
+### Update ticket type
+PUT http://localhost:8083/ticket-type/ABSENT_WITH_PERMISSION
+Content-Type: application/json
+
+{
+  "displayName": "Absent With Permission - Updated",
+  "maxAbsentCount": 12,
+  "description": "Updated annual allowance"
+}
+
+### Delete ticket type
+DELETE http://localhost:8083/ticket-type/ABSENT_WITH_PERMISSION
+Accept: application/json

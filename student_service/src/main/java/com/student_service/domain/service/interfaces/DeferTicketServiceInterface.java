@@ -11,12 +11,12 @@ public interface DeferTicketServiceInterface {
 
     List<DeferTicketRes> getAll();
 
-    DeferTicketRes getById(Long id);
+    DeferTicketRes getById(Integer id);
 
     DeferTicketRes create(DeferTicketReq req);
 
-    DeferTicketRes update(Long id, DeferTicketUpdateReq req);
+    DeferTicketRes update(Integer id, DeferTicketUpdateReq req);
 
-    String delete(Long id);
+    String delete(Integer id);
 
 }

@@ -4,7 +4,7 @@ import java.time.OffsetDateTime;
 import java.util.UUID;
 
 public record DeferTicketRes(
-    Long id,
+    Integer id,
     OffsetDateTime requestDate,
     OffsetDateTime expectedReturnDate,
     OffsetDateTime actualReturnDate,

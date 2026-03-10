@@ -22,7 +22,7 @@ public class TermEnrollmentEventReq {
     private UUID staffId;
 
     @NotNull(message = "{TermEnrollmentEvent.deferTicket.notNull}")
-    private Long deferTicket;
+    private Integer deferTicket;
 
     @NotNull(message = "{TermEnrollmentEvent.termEnrollment.notNull}")
     private UUID termEnrollmentId;

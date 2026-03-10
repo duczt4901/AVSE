@@ -12,6 +12,7 @@ import lombok.AllArgsConstructor;
 import org.springframework.stereotype.Service;
 
 import java.util.List;
+import java.util.UUID;
 
 @Service
 @AllArgsConstructor
@@ -29,7 +30,7 @@ public class TermEnrollmentEventService implements TermEnrollmentEventServiceInt
     }
 
     @Override
-    public TermEnrollmentEventRes getById(Long id) {
+    public TermEnrollmentEventRes getById(UUID id) {
         return teeMapper.toRes(teeRepo.getThisEntityIfIdExist(id));
     }
 
@@ -49,7 +50,7 @@ public class TermEnrollmentEventService implements TermEnrollmentEventServiceInt
     }
 
     @Override
-    public TermEnrollmentEventRes update(TermEnrollmentEventReq req, Long id) {
+    public TermEnrollmentEventRes update(TermEnrollmentEventReq req, UUID id) {
 
         TermEnrollmentEvent entity = teeRepo.getThisEntityIfIdExist(id);
 
@@ -66,7 +67,7 @@ public class TermEnrollmentEventService implements TermEnrollmentEventServiceInt
     }
 
     @Override
-    public String delete(Long id) {
+    public String delete(UUID id) {
         TermEnrollmentEvent entity = teeRepo.getThisEntityIfIdExist(id);
         teeRepo.delete(entity);
         return "Đã xóa " + teeRepo.getRepo().name() + " [" + id + "]";

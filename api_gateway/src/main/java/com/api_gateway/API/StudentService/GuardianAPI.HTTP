@@ -1,0 +1,39 @@
+### Get all guardians
+GET http://localhost:8080/student/guardian
+Accept: application/json
+
+### Get guardian by id
+GET http://localhost:8080/student/guardian/6523d2ac-5d08-4df1-86e3-24814a871f62
+Accept: application/json
+
+### Get guardian detail by id
+GET http://localhost:8080/student/guardian/9a9c4a1d-aa7f-469d-b37d-bb3f9c832082/detail
+Accept: application/json
+
+### Create guardian
+POST http://localhost:8080/student/guardian
+Content-Type: application/json
+
+{
+  "fullName": "Nguyen Van A",
+  "phone": 901234567,
+  "gender": true,
+  "type": "Father",
+  "note": "Primary contact"
+}
+
+### Update guardian
+PUT http://localhost:8080/student/guardian/43c1dd6d-0112-49d4-8af4-0358c47482af
+Content-Type: application/json
+
+{
+  "fullName": "Nguyen Van A Updated",
+  "phone": 901234567,
+  "gender": true,
+  "type": "Father",
+  "note": "Updated guardian note"
+}
+
+### Delete guardian
+DELETE http://localhost:8080/student/guardian/43c1dd6d-0112-49d4-8af4-0358c47482af
+Accept: application/json

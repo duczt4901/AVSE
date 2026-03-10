@@ -4,7 +4,9 @@ import com.common.jpa.BaseRepository;
 import com.common.jpa.NamedRepository;
 import com.student_service.domain.entity.TermEnrollmentEvent;
 
-public interface TermEnrollmentEventRepo extends BaseRepository<TermEnrollmentEvent, Long>, NamedRepository {
+import java.util.UUID;
+
+public interface TermEnrollmentEventRepo extends BaseRepository<TermEnrollmentEvent, UUID>, NamedRepository {
 
     @Override
     default String name(){

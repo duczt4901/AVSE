@@ -5,7 +5,7 @@ import com.student_service.api.dto.StudentProfile.StudentIdentity;
 import java.time.LocalDate;
 
 public record CambridgeDetailedRes (
-        Long id,
+        Integer id,
         LocalDate registeredDate,
         LocalDate examDate,
         Long shield,

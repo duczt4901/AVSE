@@ -30,7 +30,7 @@ public class DeferTicketService implements DeferTicketServiceInterface {
     }
 
     @Override
-    public DeferTicketRes getById(Long id) {
+    public DeferTicketRes getById(Integer id) {
         return deferTicketMapper.toRes(deferTicketRepo.getThisEntityIfIdExist(id));
     }
 
@@ -50,7 +50,7 @@ public class DeferTicketService implements DeferTicketServiceInterface {
     }
 
     @Override
-    public DeferTicketRes update(Long id, DeferTicketUpdateReq req) {
+    public DeferTicketRes update(Integer id, DeferTicketUpdateReq req) {
 
         DeferTicket entity = deferTicketRepo.getThisEntityIfIdExist(id);
 
@@ -65,7 +65,7 @@ public class DeferTicketService implements DeferTicketServiceInterface {
     }
 
     @Override
-    public String delete(Long id) {
+    public String delete(Integer id) {
         DeferTicket entity = deferTicketRepo.getThisEntityIfIdExist(id);
         deferTicketRepo.delete(entity);
         return "Đã xóa " + deferTicketRepo.getRepo().name() + " [" + id + "]";

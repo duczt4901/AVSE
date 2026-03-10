@@ -1,0 +1,47 @@
+### Create student
+POST http://localhost:8080/student/student-profile
+Content-Type: application/json
+
+{
+  "fullName": "Tran Thi B",
+  "englishName": "Bel",
+  "gender": false,
+  "sublevelId": "A1",
+  "joinedDate": "2024-09-01T08:00:00+07:00",
+  "birthday": "2015-06-20T00:00:00+07:00",
+  "guardianId": "9a9c4a1d-aa7f-469d-b37d-bb3f9c832082",
+  "note": "New enrollment"
+}
+
+### Create student
+POST http://localhost:8080/student/student-profile
+Content-Type: application/json
+
+{
+"fullName": "Nguyen Van A",
+"englishName": "Dav",
+"gender": false,
+"sublevelId": "A1",
+"joinedDate": "2024-09-01T08:00:00+07:00",
+"birthday": "2015-06-20T00:00:00+07:00",
+"guardianId": "9a9c4a1d-aa7f-469d-b37d-bb3f9c832082",
+"note": "New enrollment"
+}
+### Update student profile
+PUT http://localhost:8080/student/student-profile/380fd477-ee77-4b88-9082-7a22a98215b1
+Content-Type: application/json
+
+{
+  "fullName": "Tran Thi B Updated",
+  "englishName": "Bel",
+  "gender": false,
+  "sublevelId": "A2",
+  "joinedDate": "2024-09-01T08:00:00+07:00",
+  "birthday": "2015-06-20T00:00:00+07:00",
+  "guardianId": "9a9c4a1d-aa7f-469d-b37d-bb3f9c832082",
+  "note": "Promoted to next sublevel"
+}
+
+### Delete student profile
+DELETE http://localhost:8080/student/student-profile/72f8e7f3-a91b-4e0f-b8f2-b8f8ce8ac3d8
+Accept: application/json

@@ -42,10 +42,10 @@ public class GuardianService implements GuardianServiceInterface {
     @Override
     public GuardianDetailedRes getByIdDetailed(UUID id) {
         Guardian entity = guardianRepo.getThisEntityIfIdExist(id);
-        Set<StudentIdentity> studentProfiles = studentProfileRepo.findAllByGuardianId(id)
+        List<StudentIdentity> studentProfiles = studentProfileRepo.findAllByGuardianId(id)
                 .stream()
                 .map(studentProfileMapper::toIdentity)
-                .collect(Collectors.toSet());
+                .toList();
         return guardianMapper.toDetailed(entity, studentProfiles);
     }
 

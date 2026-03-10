@@ -8,16 +8,16 @@ public interface CambridgeServiceInterface {
 
     List<CambridgeRes> getAll();
 
-    CambridgeRes getById(Long id);
+    CambridgeRes getById(Integer id);
 
     List<CambridgeDetailedRes> getAllDetailed();
 
-    CambridgeDetailedRes getByIdDetailed(Long id);
+    CambridgeDetailedRes getByIdDetailed(Integer id);
 
     CambridgeRes create(CambridgeReq req);
 
-    CambridgeRes update(Long id, CambridgeUpdateReq req);
+    CambridgeRes update(Integer id, CambridgeUpdateReq req);
 
-    String delete(Long id);
+    String delete(Integer id);
 
 }

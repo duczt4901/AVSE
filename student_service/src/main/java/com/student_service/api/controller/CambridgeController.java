@@ -30,7 +30,7 @@ public class CambridgeController {
     }
 
     @GetMapping("/{id}")
-    public ResponseEntity<ApiResponse<CambridgeRes>> getById(@PathVariable Long id) {
+    public ResponseEntity<ApiResponse<CambridgeRes>> getById(@PathVariable Integer id) {
         CambridgeRes res = cambridgeService.getById(id);
         return ResponseEntity
                 .status(HttpStatus.OK)
@@ -46,7 +46,7 @@ public class CambridgeController {
     }
 
     @GetMapping("/{id}/detailed")
-    public ResponseEntity<ApiResponse<CambridgeDetailedRes>> getByIdDetailed(@PathVariable Long id) {
+    public ResponseEntity<ApiResponse<CambridgeDetailedRes>> getByIdDetailed(@PathVariable Integer id) {
         CambridgeDetailedRes res = cambridgeService.getByIdDetailed(id);
         return ResponseEntity
                 .status(HttpStatus.OK)
@@ -63,7 +63,7 @@ public class CambridgeController {
 
     @PutMapping("/{id}")
     public ResponseEntity<ApiResponse<CambridgeRes>> update(
-            @PathVariable Long id,
+            @PathVariable Integer id,
             @RequestBody @Valid CambridgeUpdateReq req
     ) {
         CambridgeRes res = cambridgeService.update(id, req);
@@ -73,7 +73,7 @@ public class CambridgeController {
     }
 
     @DeleteMapping("/{id}")
-    public ResponseEntity<ApiResponse<String>> delete(@PathVariable Long id) {
+    public ResponseEntity<ApiResponse<String>> delete(@PathVariable Integer id) {
         String res = cambridgeService.delete(id);
         return ResponseEntity
                 .status(HttpStatus.OK)

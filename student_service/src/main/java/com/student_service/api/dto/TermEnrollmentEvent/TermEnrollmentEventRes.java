@@ -8,11 +8,11 @@ import java.time.OffsetDateTime;
 import java.util.UUID;
 
 public record TermEnrollmentEventRes(
-    Long id,
+    UUID id,
     OffsetDateTime eventAtSessionOrdinal,
     UUID staffId,
     String note,
-    Long deferTicket,
+    Integer deferTicket,
     UUID termEnrollmentId,
     String fromStatusTypeId,
     String toStatusTypeId

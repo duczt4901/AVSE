@@ -32,7 +32,7 @@ public class CambridgeService implements CambridgeServiceInterface {
 
     @Override
     @Transactional(readOnly = true)
-    public CambridgeRes getById(Long id) {
+    public CambridgeRes getById(Integer id) {
         return cambridgeMapper.toRes(cambridgeRepo.getThisEntityIfIdExist(id));
     }
 
@@ -46,7 +46,7 @@ public class CambridgeService implements CambridgeServiceInterface {
 
     @Override
     @Transactional(readOnly = true)
-    public CambridgeDetailedRes getByIdDetailed(Long id) {
+    public CambridgeDetailedRes getByIdDetailed(Integer id) {
         Cambridge entity = cambridgeRepo.getThisEntityIfIdExist(id);
         StudentIdentity identity = studentProfileRepo.getIdentity(entity.getStudentProfile().getId());
         return cambridgeMapper.toDetailed(entity, identity);
@@ -65,7 +65,7 @@ public class CambridgeService implements CambridgeServiceInterface {
 
     @Override
     @Transactional
-    public CambridgeRes update(Long id, CambridgeUpdateReq req) {
+    public CambridgeRes update(Integer id, CambridgeUpdateReq req) {
         Cambridge entity = cambridgeRepo.getThisEntityIfIdExist(id);
 
         if(req.getStudentProfileId() != null) entity.setStudentProfile(studentProfileRepo.getThisEntityIfIdExist(req.getStudentProfileId()));
@@ -77,7 +77,7 @@ public class CambridgeService implements CambridgeServiceInterface {
 
     @Override
     @Transactional
-    public String delete(Long id) {
+    public String delete(Integer id) {
         Cambridge entity = cambridgeRepo.getThisEntityIfIdExist(id);
         cambridgeRepo.delete(entity);
         return "Đã xóa " + cambridgeRepo.getRepo().name() + " [" + id + "]";

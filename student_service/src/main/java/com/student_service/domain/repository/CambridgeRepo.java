@@ -9,7 +9,7 @@ import org.springframework.data.jpa.repository.Query;
 import java.util.List;
 import java.util.UUID;
 
-public interface CambridgeRepo extends BaseRepository<Cambridge, Long>, NamedRepository {
+public interface CambridgeRepo extends BaseRepository<Cambridge, Integer>, NamedRepository {
 
     @Override
     default String name() {

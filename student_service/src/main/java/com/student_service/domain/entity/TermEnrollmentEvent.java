@@ -18,7 +18,7 @@ public class TermEnrollmentEvent {
     @Id
     @GeneratedValue(strategy = GenerationType.IDENTITY)
     @Column(name = "id", nullable = false, updatable = false)
-    private Long id;
+    private UUID id;
 
     @Column(name = "event_at_session_ordinal")
     private OffsetDateTime eventAtSessionOrdinal;

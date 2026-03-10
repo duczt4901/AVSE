@@ -35,7 +35,7 @@ CREATE TABLE student.guardian (
 -- ==========================================
 
 CREATE TABLE student.cambridge (
-    id                  BIGINT          NOT NULL,
+    id                  SERIAL          NOT NULL,
     student_profile_id  UUID            NULL,
     registered_date     DATE            NULL,
     exam_date           DATE            NULL,
@@ -85,7 +85,7 @@ CREATE TABLE student.ticket_type (
 -- ==========================================
 
 CREATE TABLE student.defer_ticket (
-    id                   BIGINT          NOT NULL,
+    id                   SERIAL          NOT NULL,
     term_enrollment_id   UUID            NULL,
     ticket_type_id       VARCHAR(32)     NULL,
     request_date         TIMESTAMPTZ     NULL,
@@ -103,12 +103,12 @@ CREATE TABLE student.defer_ticket (
 -- ==========================================
 
 CREATE TABLE student.term_enrollment_event (
-    id                                  BIGINT          NOT NULL,
+    id                                  UUID            NOT NULL,
     term_enrollment_id                  UUID            NULL,
     from_term_enrollment_status_type_id VARCHAR(32)     NULL,
     to_term_enrollment_status_type_id   VARCHAR(32)     NOT NULL,
     event_at_session_ordinal            TIMESTAMPTZ     NULL,
     staff_id                            UUID            NULL,
-    defer_ticket_id                     BIGINT          NULL,
+    defer_ticket_id                     INT             NULL,
     note                                TEXT            NULL
 );

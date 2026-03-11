@@ -15,6 +15,7 @@ public interface GuardianMapper extends BaseMapper {
 
     @Mapping(target = "id",                 ignore = true)
     @Mapping(target = "studentProfiles",    ignore = true)
+    @Mapping(target = "type",               qualifiedByName = "baseResolveId")
     Guardian toModel(GuardianReq req);
 
     GuardianRes toRes(Guardian entity);

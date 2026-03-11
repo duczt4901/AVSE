@@ -1,0 +1,374 @@
+@baseUrl = http://localhost:8080/student
+@json = application/json
+
+### ===== External IDs (cần thay theo dữ liệu thực tế từ system khác) =====
+@termId = 11111111-1111-1111-1111-111111111111
+@classId = 22222222-2222-2222-2222-222222222222
+@subscriptionId = 33333333-3333-3333-3333-333333333333
+@staffId = 44444444-4444-4444-4444-444444444444
+
+### ===== Runtime IDs (set tự động từ response) =====
+@guardianId =
+@studentProfileId =
+@termEnrollmentId =
+@termEnrollmentEventId =
+@deferTicketId =
+@cambridgeId =
+@ticketTypeId = ABS_10
+@termEnrollmentStatusTypeId = ACTIVE_TEST
+
+
+### 
+### 1) Tạo data gốc: TicketType + TermEnrollmentStatusType
+### 
+
+### TicketType - CREATE
+POST {{baseUrl}}/ticket-type
+Content-Type: {{json}}
+
+{
+  "id": "{{ticketTypeId}}",
+  "displayName": "Absent Ticket 10",
+  "maxAbsentCount": 10,
+  "description": "Test ticket type"
+}
+
+### TicketType - GET ALL
+GET {{baseUrl}}/ticket-type
+
+### TicketType - GET BY ID
+GET {{baseUrl}}/ticket-type/{{ticketTypeId}}
+
+### TicketType - UPDATE
+PUT {{baseUrl}}/ticket-type/{{ticketTypeId}}
+Content-Type: {{json}}
+
+{
+  "displayName": "Absent Ticket 10 Updated",
+  "maxAbsentCount": 12,
+  "description": "Updated description"
+}
+
+
+### TermEnrollmentStatusType - CREATE
+POST {{baseUrl}}/term-enrollment-status-type
+Content-Type: {{json}}
+
+{
+  "id": "{{termEnrollmentStatusTypeId}}",
+  "displayName": "Active Test"
+}
+
+### TermEnrollmentStatusType - GET ALL
+GET {{baseUrl}}/term-enrollment-status-type
+
+### TermEnrollmentStatusType - GET BY ID
+GET {{baseUrl}}/term-enrollment-status-type/{{termEnrollmentStatusTypeId}}
+
+### TermEnrollmentStatusType - UPDATE
+PUT {{baseUrl}}/term-enrollment-status-type/{{termEnrollmentStatusTypeId}}
+Content-Type: {{json}}
+
+{
+  "displayName": "Active Test Updated"
+}
+
+
+### 
+### 2) Guardian -> StudentProfile (StudentProfile phụ thuộc guardianId)
+### 
+
+### Guardian - CREATE
+POST {{baseUrl}}/guardian
+Content-Type: {{json}}
+
+{
+  "fullName": "Nguyen Van Guardian",
+  "phone": 987654321,
+  "gender": true,
+  "type": "Father",
+  "note": "Guardian for API test"
+}
+> {%
+    const id = response.body.data.id;
+    client.global.set("DucGuardianId", id);
+    console.log("Saved DucGuardianId =", id);
+%}
+
+### Guardian - GET ALL
+GET {{baseUrl}}/guardian
+
+### Guardian - GET BY ID
+GET {{baseUrl}}/guardian/{{DucGuardianId}}
+
+### Guardian - GET DETAIL BY ID
+GET {{baseUrl}}/guardian/{{DucGuardianId}}/detail
+
+### Guardian - UPDATE
+PUT {{baseUrl}}/guardian/{{DucGuardianId}}
+Content-Type: {{json}}
+
+{
+  "fullName": "Nguyen Van Guardian Updated",
+  "phone": 987654322,
+  "gender": true,
+  "type": "FATHER",
+  "note": "Guardian updated"
+}
+
+
+### StudentProfile - CREATE
+POST {{baseUrl}}/student-profile
+Content-Type: {{json}}
+
+{
+  "fullName": "Nguyen Viet Duc",
+  "englishName": "ABC",
+  "gender": true,
+  "sublevelId": "SUBLEVEL_A1",
+  "joinedDate": "2025-01-01T08:00:00Z",
+  "birthday": "2015-05-20T00:00:00Z",
+  "guardianId": "{{DucGuardianId}}",
+  "note": "Student for API test"
+}
+> {%
+    const id = response.body.data.id;
+    client.global.set("DucProfileId", id);
+    console.log("Saved DucProfileId =", id);
+%}
+
+### StudentProfile - GET ALL
+GET {{baseUrl}}/student-profile
+
+### StudentProfile - GET BY ID
+GET {{baseUrl}}/student-profile/{{DucProfileId}}
+
+### StudentProfile - GET IDENTITY
+GET {{baseUrl}}/student-profile/{{DucProfileId}}/identity
+
+### StudentProfile - GET ALL BY GUARDIAN
+GET {{baseUrl}}/student-profile/guardian/{{DucGuardianId}}
+
+### StudentProfile - UPDATE
+PUT {{baseUrl}}/student-profile/{{DucProfileId}}
+Content-Type: {{json}}
+
+{
+  "fullName": "Nguyen Van Student Updated",
+  "englishName": "Andy Nguyen Updated",
+  "gender": true,
+  "sublevelId": "SUBLEVEL_A1",
+  "joinedDate": "2025-01-01T08:00:00Z",
+  "birthday": "2015-05-20T00:00:00Z",
+  "guardianId": "{{DucGuardianId}}",
+  "note": "Updated profile"
+}
+
+
+###
+### 3) StudentProfile -> TermEnrollment -> Event/Defer/Cambridge
+### 
+
+### TermEnrollment - CREATE
+POST {{baseUrl}}/term-enrollment
+Content-Type: {{json}}
+
+{
+  "studentProfileId": "{{DucProfileId}}",
+  "termId": "{{termId}}",
+  "classId": "{{classId}}",
+  "subscriptionId": "{{subscriptionId}}",
+  "termEnrollmentStatusTypeId": "{{termEnrollmentStatusTypeId}}",
+  "createdAt": "2025-01-10T08:00:00Z",
+  "activatedAt": "2025-01-15T08:00:00Z",
+  "completedAt": null,
+  "note": "Term enrollment for test"
+}
+> {%
+    const id = response.body.data.id;
+    client.global.set("DucTermEnrollmentId", id);
+    console.log("Saved DucTermEnrollmentId =", id);
+%}
+
+### TermEnrollment - GET ALL
+GET {{baseUrl}}/term-enrollment
+
+### TermEnrollment - GET ALL DETAIL
+GET {{baseUrl}}/term-enrollment/all-detail
+
+### TermEnrollment - GET ALL BY STUDENT ID
+GET {{baseUrl}}/term-enrollment/students/{{DucProfileId}}
+
+### TermEnrollment - GET BY ID
+GET {{baseUrl}}/term-enrollment/{{DucTermEnrollmentId}}
+
+### TermEnrollment - UPDATE
+PUT {{baseUrl}}/term-enrollment/{{DucTermEnrollmentId}}
+Content-Type: {{json}}
+
+{
+  "studentProfileId": "{{DucProfileId}}",
+  "termId": "{{termId}}",
+  "classId": "{{classId}}",
+  "subscriptionId": "{{subscriptionId}}",
+  "statusTypeId": "{{termEnrollmentStatusTypeId}}",
+  "createdAt": "2025-01-10T08:00:00Z",
+  "activatedAt": "2025-01-16T08:00:00Z",
+  "completedAt": null,
+  "note": "Term enrollment updated"
+}
+
+
+### DeferTicket - CREATE
+POST {{baseUrl}}/defer-ticket
+Content-Type: {{json}}
+
+{
+  "requestDate": "2025-02-02T08:00:00Z",
+  "expectedReturnDate": "2025-02-10T08:00:00Z",
+  "actualReturnDate": null,
+  "handleBy": null,
+  "finalizeAt": null,
+  "finalDecision": null,
+  "approvedBy": null,
+  "note": "Defer ticket for test",
+  "termEnrollmentId": "{{DucTermEnrollmentId}}",
+  "ticketTypeId": "{{ticketTypeId}}"
+}
+> {%
+    const id = response.body.data.id;
+    client.global.set("DucDeferTicketId", id);
+    console.log("Saved DucDeferTicketId =", id);
+%}
+
+### DeferTicket - GET ALL
+GET {{baseUrl}}/defer-ticket
+
+### DeferTicket - GET BY ID
+GET {{baseUrl}}/defer-ticket/{{DucDeferTicketId}}
+
+### DeferTicket - UPDATE
+PUT {{baseUrl}}/defer-ticket/{{DucDeferTicketId}}
+Content-Type: {{json}}
+
+{
+  "requestDate": "2025-02-02T08:00:00Z",
+  "expectedReturnDate": "2025-02-12T08:00:00Z",
+  "actualReturnDate": null,
+  "handleBy": null,
+  "finalizeAt": null,
+  "finalDecision": "PENDING",
+  "approvedBy": null,
+  "note": "Defer ticket updated",
+  "termEnrollmentId": "{{DucTermEnrollmentId}}",
+  "ticketTypeId": "{{ticketTypeId}}"
+}
+
+
+### TermEnrollmentEvent - CREATE
+POST {{baseUrl}}/term-enrollment-event
+Content-Type: {{json}}
+
+{
+  "eventAtSessionOrdinal": "2025-02-01T10:00:00Z",
+  "staffId": "{{staffId}}",
+  "deferTicket": {{DucDeferTicketId}},
+  "termEnrollmentId": "{{DucTermEnrollmentId}}",
+  "fromStatusTypeId": "{{termEnrollmentStatusTypeId}}",
+  "toStatusTypeId": "{{termEnrollmentStatusTypeId}}",
+  "note": "Enrollment event for test"
+}
+> {%
+    const id = response.body.data.id;
+    client.global.set("DucTermEnrollmentEventId", id);
+    console.log("Saved DucTermEnrollmentEventId =", id);
+%}
+
+### TermEnrollmentEvent - GET ALL
+GET {{baseUrl}}/term-enrollment-event
+
+### TermEnrollmentEvent - UPDATE
+PUT {{baseUrl}}/term-enrollment-event/{{DucTermEnrollmentEventId}}
+Content-Type: {{json}}
+
+{
+  "eventAtSessionOrdinal": "2025-02-01T11:00:00Z",
+  "staffId": "{{staffId}}",
+  "deferTicket": {{DucDeferTicketId}},
+  "termEnrollmentId": "{{DucTermEnrollmentId}}",
+  "fromStatusTypeId": "{{termEnrollmentStatusTypeId}}",
+  "toStatusTypeId": "{{termEnrollmentStatusTypeId}}",
+  "note": "Enrollment event updated"
+}
+
+
+### Cambridge - CREATE
+POST {{baseUrl}}/cambridge
+Content-Type: {{json}}
+
+{
+  "registeredDate": "2025-03-01",
+  "examDate": "2025-05-01",
+  "shield": 123456,
+  "note": "Cambridge record for test",
+  "studentProfileId": "{{DucProfileId}}"
+}
+
+> {%
+    const id = response.body.data.id;
+    client.global.set("DucCambridgeId", id);
+    console.log("Saved DucCambridgeId =", id);
+%}
+
+### Cambridge - GET ALL
+GET {{baseUrl}}/cambridge
+
+### Cambridge - GET BY ID
+GET {{baseUrl}}/cambridge/{{DucCambridgeId}}
+
+### Cambridge - GET ALL DETAILED
+GET {{baseUrl}}/cambridge/detailed
+
+### Cambridge - GET DETAILED BY ID
+GET {{baseUrl}}/cambridge/{{DucCambridgeId}}/detailed
+
+### Cambridge - UPDATE
+PUT {{baseUrl}}/cambridge/{{DucCambridgeId}}
+Content-Type: {{json}}
+
+{
+  "registeredDate": "2025-03-01",
+  "examDate": "2025-05-05",
+  "shield": 123457,
+  "studentProfileId": "{{DucProfileId}}",
+  "note": "Cambridge updated"
+}
+
+
+### 
+### 4) Dọn dữ liệu test theo thứ tự ngược phụ thuộc
+### 
+
+### Cambridge - DELETE
+DELETE {{baseUrl}}/cambridge/{{DucCambridgeId}}
+
+### DeferTicket - DELETE
+DELETE {{baseUrl}}/defer-ticket/{{DucDeferTicketId}}
+
+### TermEnrollmentEvent - DELETE
+DELETE {{baseUrl}}/term-enrollment-event/{{DucTermEnrollmentEventId}}
+
+### TermEnrollment - DELETE
+DELETE {{baseUrl}}/term-enrollment/{{DucTermEnrollmentId}}
+
+### StudentProfile - DELETE
+DELETE {{baseUrl}}/student-profile/{{DucProfileId}}
+
+### Guardian - DELETE
+DELETE {{baseUrl}}/guardian/{{DucGuardianId}}
+
+### TermEnrollmentStatusType - DELETE
+DELETE {{baseUrl}}/term-enrollment-status-type/{{termEnrollmentStatusTypeId}}
+
+### TicketType - DELETE
+DELETE {{baseUrl}}/ticket-type/{{ticketTypeId}}

@@ -1,9 +1,7 @@
 package com.student_service.api.controller;
 
 import com.common.api.ApiResponse;
-import com.student_service.api.dto.DeferTicket.DeferTicketReq;
-import com.student_service.api.dto.DeferTicket.DeferTicketRes;
-import com.student_service.api.dto.DeferTicket.DeferTicketUpdateReq;
+import com.student_service.api.dto.DeferTicket.*;
 import com.student_service.domain.service.interfaces.DeferTicketServiceInterface;
 import jakarta.validation.Valid;
 import lombok.RequiredArgsConstructor;

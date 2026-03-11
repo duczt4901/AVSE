@@ -34,10 +34,8 @@ import org.springframework.web.servlet.mvc.method.annotation.ResponseEntityExcep
 // class cha có sẵn của Spring, đã biết cách xử lý nhiều lỗi HTTP nội bộ (405, 415, 404...), mình override lại để trả ApiResponse
 
 import java.time.Instant; // dùng nếu cần timestamp riêng (dù ApiResponse đã có)
-import java.util.HashMap; // map rỗng cho meta
-import java.util.List; // danh sách
-import java.util.Map; // map key -> value
-import java.util.Objects;
+import java.time.OffsetDateTime;
+import java.util.*;
 import java.util.regex.Matcher; // dùng regex để tách giá trị vi phạm khỏi message DB
 import java.util.regex.Pattern; // định nghĩa regex pattern
 import java.util.stream.Collectors;
@@ -133,19 +131,23 @@ public class GlobalExceptionHandler extends ResponseEntityExceptionHandler {
                 .getFieldErrors()
                 .stream()
                 .map(err -> {
-                    return Map.of(
-                            "field", err.getField(),
-                            "message", Objects.requireNonNull(err.getDefaultMessage()),
-                            "rejectedValue", Objects.requireNonNull(err.getRejectedValue())
-                    );
+                    Map<String, Object> item = new LinkedHashMap<>();
+                    item.put("field", err.getField());
+                    item.put("message", err.getDefaultMessage() != null ? err.getDefaultMessage() : "Invalid value");
+                    item.put("rejectedValue", err.getRejectedValue());
+                    item.put("code", err.getCode());
+                    return item;
                 })
                 .toList();
 
-        return buildErrorResponse(
-                ec,
-                ec.getDefaultMessage(),
-                Map.of("fieldErrors", fieldErrors)
-        );
+        Map<String, Object> body = new LinkedHashMap<>();
+        body.put("success", false);
+        body.put("code", ec);
+        body.put("message", "Dữ liệu không hợp lệ");
+        body.put("meta", fieldErrors);
+        body.put("timestamp", OffsetDateTime.now());
+
+        return ResponseEntity.badRequest().body(body);
     }
 
 

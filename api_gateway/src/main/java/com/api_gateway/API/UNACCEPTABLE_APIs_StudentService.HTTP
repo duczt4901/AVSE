@@ -1,0 +1,16 @@
+@baseUrl = http://localhost:8080/student
+@json = application/json
+
+### TicketType - CREATE
+POST {{baseUrl}}/ticket-type
+Content-Type: {{json}}
+
+{
+  "id": False,
+  "displayName": "Absent Ticket 10",
+  "maxAbsentCount": 10,
+  "description": "Test ticket type"
+}
+
+### TicketType - GET BY ID
+GET {{baseUrl}}/ticket-type/didntExists

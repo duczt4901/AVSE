@@ -38,6 +38,19 @@ services:
       - pg_academic_data:/var/lib/postgresql/data
     restart: unless-stopped
 
+  postgres-attendance:
+    image: postgres:16-alpine
+    container_name: attendance_db
+    environment:
+      POSTGRES_DB: attendance
+      POSTGRES_USER: adm
+      POSTGRES_PASSWORD: pass
+    ports:
+      - "5435:5432"
+    volumes:
+      - pg_attendance_data:/var/lib/postgresql/data
+    restart: unless-stopped
+
   kafka:
     image: apache/kafka:latest
     container_name: kafka
@@ -64,4 +77,5 @@ volumes:
   pg_student_data:
   pg_staff_data:
   pg_academic_data:
+  pg_attendance_data:
   kafka_data:

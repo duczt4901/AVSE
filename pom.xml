@@ -16,6 +16,7 @@
         <module>api_gateway</module>
         <module>staff_service</module>
         <module>academic_service</module>
+        <module>attendance_service</module>
         <module>student_service</module>
     </modules>
 

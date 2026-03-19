@@ -24,6 +24,6 @@ public class Activity {
     @Column(name = "is_active", nullable = false)
     private boolean active;
 
-    @OneToMany(mappedBy = "activity")
+    @OneToMany(mappedBy = "activity", fetch = FetchType.LAZY)
     private Set<RoleActivity> roleActivities;
 }

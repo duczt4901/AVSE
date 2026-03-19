@@ -31,6 +31,6 @@ public interface TermEnrollmentMapper extends BaseMapper {
     @Mapping(target = "id",                             ignore = true)
     @Mapping(target = "events",                         ignore = true)
     @Mapping(target = "deferTickets",                   ignore = true)
-    TermEnrollment update(@MappingTarget TermEnrollment entity, TermEnrollmentUpdateReq update);
+    void update(@MappingTarget TermEnrollment entity, TermEnrollmentUpdateReq update);
 
 }

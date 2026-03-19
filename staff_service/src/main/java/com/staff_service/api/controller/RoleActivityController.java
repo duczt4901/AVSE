@@ -2,7 +2,7 @@ package com.staff_service.api.controller;
 
 import com.common.api.ApiResponse;
 import com.staff_service.api.dto.RoleActivity.*;
-import com.staff_service.domain.service.RoleActivityService;
+import com.staff_service.domain.service.interfaces.RoleActivityServiceInterface;
 import jakarta.validation.Valid;
 import lombok.RequiredArgsConstructor;
 import org.springframework.http.HttpStatus;
@@ -15,7 +15,7 @@ import java.util.List;
 @RequiredArgsConstructor
 @RequestMapping("/role-activity")
 public class RoleActivityController {
-    private final RoleActivityService roleActivityService;
+    private final RoleActivityServiceInterface roleActivityService;
 
     @GetMapping
     public ResponseEntity<ApiResponse<List<RoleActivityDetailedRes>>> getAll () {

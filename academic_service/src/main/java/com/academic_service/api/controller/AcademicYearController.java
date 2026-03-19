@@ -4,6 +4,7 @@ import com.academic_service.api.dto.AcademicYear.AcademicYearReq;
 import com.academic_service.api.dto.AcademicYear.AcademicYearRes;
 import com.academic_service.api.dto.AcademicYear.AcademicYearUpdateReq;
 import com.academic_service.domain.service.AcademicYearService;
+import com.academic_service.domain.service.interfaces.AcademicYearServiceInterface;
 import com.common.api.ApiResponse;
 import lombok.RequiredArgsConstructor;
 import org.springframework.http.HttpStatus;
@@ -16,7 +17,7 @@ import java.util.List;
 @RequiredArgsConstructor
 @RequestMapping("/academic-year")
 public class AcademicYearController {
-    private final AcademicYearService academicYearService;
+    private final AcademicYearServiceInterface academicYearService;
 
     @GetMapping
     public ResponseEntity<ApiResponse<List<AcademicYearRes>>> getAll() {
